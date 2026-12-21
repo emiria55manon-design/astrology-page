@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星に問う — クラシカル占星術と星の音楽</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="広島を拠点とするクラシカル占星術（ホラリー）の実践と、星にちなんだ音楽作品のポータルサイト">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Noto+Serif+JP:wght@300;400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500&family=Noto+Serif:wght@400&display=swap" rel="stylesheet">
+
+  
+
+
+<style>
+  :root{
+    --paper:#EDE3C8;
+    --paper-2:#E2D3AA;
+    --ink:#241D10;
+    --ink-soft:#3F3320;
+    --ink-faint:#6B5C3D;
+    --midnight:#10161F;
+    --midnight-2:#182333;
+    --gold:#A9812E;
+    --gold-bright:#C99F45;
+    --gold-text:#7A5A12;
+    --vermilion:#9B3A26;
+    --star:#F3EBD2;
+    --star-dim:#B8C0D0;
+    --rule:rgba(43,35,20,.16);
+    --mincho:"Shippori Mincho","Noto Serif JP",serif;
+    --serif:"Noto Serif JP",serif;
+    --gothic:"Zen Kaku Gothic New",sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  :focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;}
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:
+      radial-gradient(1100px 500px at 85% -8%, rgba(169,129,46,.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(43,35,20,.05), transparent 55%);
+    color:var(--ink);
+    font-family:var(--serif);
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+
+  .wrap{max-width:880px;margin:0 auto;padding-left:24px;padding-right:24px;}
+  section{padding-top:80px;padding-bottom:80px;scroll-margin-top:60px;}
+  section+section{border-top:1px solid var(--rule);}
+
+  .eyebrow{
+    font-family:var(--gothic);
+    font-size:13px;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--gold-text);margin:0 0 16px;
+  }
+  h1,h2,h3{font-family:var(--mincho);font-weight:600;color:var(--ink);margin:0;}
+  h2{font-size:30px;letter-spacing:.06em;margin-bottom:28px;}
+  p{margin:0 0 16px;font-size:17px;color:var(--ink-soft);}
+  .dim{color:var(--ink-faint);}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(237,227,200,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--rule);
+  }
+  .nav-inner{
+    max-width:880px;margin:0 auto;padding:12px 24px;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;
+  }
+  .site-name{
+    font-family:var(--mincho);font-size:18px;letter-spacing:.08em;
+    white-space:nowrap;text-decoration:none;color:var(--ink);
+  }
+  .nav-links{
+    display:flex;gap:18px;font-family:var(--gothic);font-size:14.5px;
+    letter-spacing:.04em;
+  }
+  .nav-links a{
+    text-decoration:none;color:var(--ink-soft);white-space:nowrap;
+    padding:6px 0;border-bottom:2px solid transparent;
+  }
+  .nav-links a:hover{color:var(--vermilion);}
+  .nav-links a.active{color:var(--vermilion);border-bottom-color:var(--vermilion);}
+
+  /* スマホ用メニューボタン（☰） */
+  .nav-toggle{
+    display:none;width:44px;height:44px;margin-right:-10px;
+    background:none;border:none;cursor:pointer;padding:0;
+    flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  }
+  .nav-toggle span{
+    display:block;width:22px;height:2px;background:var(--ink);
+    transition:transform .2s ease,opacity .2s ease;
+  }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0;}
+  .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  @media (max-width:820px){
+    .nav-toggle{display:flex;}
+    .nav-links{
+      display:none;position:absolute;top:100%;left:0;right:0;
+      flex-direction:column;gap:0;
+      background:rgba(237,227,200,.98);
+      border-bottom:1px solid var(--rule);
+      padding:4px 24px 12px;
+      box-shadow:0 10px 18px -12px rgba(36,29,16,.35);
+    }
+    .nav-links.open{display:flex;}
+    .nav-links a{
+      font-size:16px;padding:15px 0;
+      border-bottom:1px solid var(--rule);
+    }
+    .nav-links a:last-child{border-bottom:none;}
+    .nav-links a.active{border-bottom-color:var(--rule);}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{padding-top:64px;padding-bottom:40px;border-top:none;text-align:center;}
+  .hero h1{font-size:clamp(30px,5.4vw,46px);line-height:1.5;margin-bottom:14px;}
+  .hero .lede{max-width:50ch;margin:0 auto 40px;font-size:17px;}
+  .chart-wrap{width:min(420px,88vw);margin:0 auto;}
+  .chart-wrap .lbl{font-family:"Zen Kaku Gothic New",sans-serif;font-size:11.5px;fill:#6E5F3E;letter-spacing:.04em;}
+  .chart-wrap .roman{font-family:"Shippori Mincho",serif;font-size:14px;fill:#8A6410;}
+
+  /* ---------- PROFILE ---------- */
+  .profile-grid{display:grid;grid-template-columns:180px 1fr;gap:36px;align-items:start;}
+  .profile-portrait{
+    width:180px;height:180px;border-radius:50%;
+    object-fit:cover;object-position:50% 20%;
+    border:3px solid var(--gold);flex-shrink:0;
+    box-shadow:0 0 0 6px rgba(169,129,46,.12);
+  }
+  .profile-name{
+    font-family:var(--mincho);font-size:24px;color:var(--ink);
+    letter-spacing:.03em;margin-bottom:2px;
+  }
+  .profile-name-kana{
+    font-family:var(--gothic);font-size:14.5px;color:var(--ink-faint);
+    font-weight:400;margin-left:6px;
+  }
+  .profile-tagline{
+    font-family:var(--gothic);font-size:14.5px;color:var(--gold-text);
+    letter-spacing:.06em;margin-bottom:16px;
+  }
+  .social-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;}
+  .social-link{
+    display:inline-flex;align-items:center;gap:7px;
+    font-family:var(--gothic);font-size:14px;color:var(--ink-soft);
+    text-decoration:none;border:1px solid rgba(43,35,20,.28);
+    border-radius:999px;padding:8px 16px 8px 10px;min-height:40px;
+  }
+  .social-link:hover{border-color:var(--gold);color:var(--ink);}
+  .social-link svg{width:20px;height:20px;flex-shrink:0;color:var(--ink);}
+  .social-link-yt{
+    width:22px;height:22px;border-radius:50%;flex-shrink:0;
+    background:var(--vermilion);color:var(--paper);
+    display:flex;align-items:center;justify-content:center;font-size:9px;
+  }
+  .social-link-yt{width:20px;height:20px;}
+  @media (max-width:520px){
+    .profile-grid{grid-template-columns:1fr;justify-items:center;text-align:center;}
+    .social-row{justify-content:center;}
+  }
+
+  /* ---------- HORARY ---------- */
+  /* ---------- MUSIC (night sky) ---------- */
+  #music,#content{
+    background:var(--midnight);
+    background-image:radial-gradient(700px 400px at 20% 0%, rgba(201,159,69,.08), transparent 60%);
+    color:var(--star);
+  }
+  #music .eyebrow,#content .eyebrow{color:var(--gold-bright);}
+  #music h2,#content h2{color:var(--star);}
+  #music p,#content p{color:var(--star-dim);}
+  .track-list{display:flex;flex-direction:column;gap:1px;background:rgba(239,230,201,.1);border-radius:2px;overflow:hidden;}
+  .track{
+    display:flex;align-items:center;gap:16px;
+    padding:18px 18px;background:var(--midnight-2);
+    text-decoration:none;transition:background .15s ease;
+  }
+  .track:hover{background:#1E2C40;}
+  .track.pending{cursor:default;opacity:.6;}
+  .track.pending:hover{background:var(--midnight-2);}
+  .track .num{font-family:var(--gothic);font-size:12.5px;color:var(--gold-bright);width:22px;flex-shrink:0;}
+  .track .cover{
+    width:44px;height:44px;flex-shrink:0;border-radius:2px;overflow:hidden;
+    background:rgba(240,216,154,.08);border:1px solid rgba(201,159,69,.25);
+  }
+  .track .cover img{width:100%;height:100%;object-fit:cover;display:block;}
+  .track .t-title{font-family:var(--mincho);font-size:17px;color:var(--star);flex:1;}
+  .track .t-note{font-family:var(--gothic);font-size:13px;color:var(--star-dim);white-space:nowrap;}
+  .badge-pending{
+    font-family:var(--gothic);font-size:10px;color:var(--gold-bright);
+    border:1px solid rgba(201,159,69,.5);border-radius:999px;padding:2px 9px;
+    white-space:nowrap;
+  }
+  .suno-cta{
+    display:inline-block;margin-top:22px;
+    font-family:var(--gothic);font-size:14px;letter-spacing:.05em;
+    color:var(--midnight);background:var(--gold-bright);
+    padding:11px 22px;border-radius:2px;text-decoration:none;
+  }
+
+  /* ---------- VIDEOS ---------- */
+  .video-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .channel-card{
+    display:flex;gap:20px;align-items:center;
+    background:linear-gradient(160deg,var(--midnight),var(--midnight-2));
+    border-radius:2px;padding:24px;margin-bottom:24px;
+  }
+  .channel-icon{width:76px;height:76px;object-fit:contain;flex-shrink:0;display:block;}
+  .channel-name{font-family:var(--mincho);font-size:20px;color:var(--star);letter-spacing:.03em;}
+  .channel-by{font-family:var(--gothic);font-size:13px;color:var(--gold-bright);margin:3px 0 10px;}
+  .channel-desc{font-family:var(--gothic);font-size:14px;color:var(--star-dim);margin:0 0 14px;}
+  .channel-cta{margin-top:0;}
+  @media (max-width:520px){.channel-card{flex-direction:column;text-align:center;}}
+
+  .thanks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;max-width:520px;}
+  .thanks-card{
+    border:1px solid var(--rule);border-radius:2px;
+    background:rgba(255,255,255,.28);padding:28px 22px 24px;
+    text-align:center;
+  }
+  .thanks-portrait{
+    width:128px;height:128px;border-radius:50%;object-fit:cover;
+    border:2px solid var(--gold);margin:0 auto 16px;display:block;
+    box-shadow:0 0 0 5px rgba(169,129,46,.12);
+  }
+  .thanks-portrait-fallback{
+    display:none;width:128px;height:128px;border-radius:50%;
+    border:2px solid var(--gold);margin:0 auto 16px;
+    align-items:center;justify-content:center;
+    font-family:var(--mincho);font-size:34px;color:var(--gold);
+    background:rgba(169,129,46,.08);
+  }
+  .thanks-name{font-family:var(--mincho);font-size:21px;color:var(--ink);margin-bottom:4px;}
+  .thanks-tagline{font-family:var(--gothic);font-size:14px;color:var(--ink-soft);margin-bottom:2px;}
+  .thanks-sub{font-family:var(--gothic);font-size:12px;color:var(--ink-faint);letter-spacing:.2em;margin-bottom:16px;}
+  .thanks-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .thanks-link{
+    display:inline-block;font-family:var(--gothic);font-size:13.5px;letter-spacing:.04em;
+    color:var(--ink);border:1px solid var(--gold);padding:8px 18px;border-radius:2px;
+    text-decoration:none;
+  }
+  .thanks-link:hover{background:var(--gold);color:var(--paper);}
+  .video-card{
+    border:1px solid var(--rule);border-radius:2px;overflow:hidden;
+    text-decoration:none;background:rgba(255,255,255,.25);
+    display:block;position:relative;
+  }
+  .video-card.pending{cursor:default;opacity:.7;}
+  .video-card .badge-pending2{
+    position:absolute;top:8px;right:8px;
+    font-family:var(--gothic);font-size:10px;color:var(--ink);
+    background:var(--paper);border:1px solid var(--gold);border-radius:999px;
+    padding:2px 9px;
+  }
+  .video-thumb{
+    aspect-ratio:16/9;background:linear-gradient(160deg,#DDCC9E,#C9B57F);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gold-text);font-family:var(--gothic);font-size:11px;letter-spacing:.1em;
+  }
+  .video-card .v-title{padding:12px 14px 14px;font-family:var(--mincho);font-size:15.5px;color:var(--ink);}
+  @media (max-width:560px){.video-grid{grid-template-columns:1fr;}}
+
+  .content-card{
+    border:1px solid var(--rule);border-radius:2px;overflow:hidden;
+    text-decoration:none;background:rgba(255,255,255,.25);
+    display:block;transition:background .15s ease,border-color .15s ease;
+  }
+  .content-card:hover{background:rgba(255,255,255,.5);border-color:var(--gold);}
+  .content-thumb{
+    display:block;width:100%;aspect-ratio:16/9;
+    object-fit:cover;background:var(--midnight);
+  }
+  .content-card .v-title{padding:12px 14px 4px;font-family:var(--mincho);font-size:16px;color:var(--ink);}
+  .content-card .c-desc{padding:0 14px 14px;font-family:var(--gothic);font-size:14px;color:var(--ink-faint);}
+
+  /* ---------- 解説コンテンツ（目立つ帯） ---------- */
+  #content .lead{font-size:17px;margin-bottom:32px;}
+  .explain-list{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .explain-card{
+    display:flex;flex-direction:column;
+    border:1px solid rgba(201,159,69,.28);border-radius:3px;overflow:hidden;
+    text-decoration:none;background:rgba(255,255,255,.04);
+    transition:background .15s ease,border-color .15s ease;
+  }
+  .explain-card:hover{background:rgba(255,255,255,.08);border-color:var(--gold-bright);}
+  .thumb-wrap{position:relative;overflow:hidden;aspect-ratio:16/9;background:#0b1018;flex-shrink:0;}
+  .thumb-wrap .content-thumb{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;display:block;}
+  .tag{
+    display:inline-block;align-self:flex-start;margin-bottom:10px;
+    font-family:var(--gothic);font-size:11.5px;letter-spacing:.1em;
+    color:var(--midnight);background:var(--gold-bright);
+    border-radius:999px;padding:2px 12px;
+  }
+  .explain-body{padding:16px 18px 20px;display:flex;flex-direction:column;flex:1;min-width:0;}
+  .explain-card .v-title{padding:0 0 6px;font-family:var(--mincho);font-size:18px;line-height:1.5;color:var(--star);}
+  .explain-card .c-desc{padding:0;font-family:var(--gothic);font-size:14px;line-height:1.75;color:var(--star-dim);}
+  .explain-card .c-more{margin-top:auto;padding-top:12px;font-family:var(--gothic);font-size:13.5px;color:var(--gold-bright);letter-spacing:.05em;}
+  .explain-card.featured{grid-column:1/-1;flex-direction:row;border-color:rgba(201,159,69,.5);}
+  .explain-card.featured .thumb-wrap{width:58%;aspect-ratio:16/9;}
+  .explain-card.featured .explain-body{justify-content:center;padding:28px 30px;}
+  .explain-card.featured .v-title{font-size:25px;padding-bottom:10px;}
+  .explain-card.featured .c-desc{font-size:15px;}
+  .explain-card.featured .c-more{margin-top:18px;padding-top:0;font-size:14.5px;}
+  @media (max-width:760px){
+    .explain-list{grid-template-columns:1fr;gap:18px;}
+    .explain-card.featured{flex-direction:column;}
+    .explain-card.featured .thumb-wrap{width:100%;}
+    .explain-card.featured .explain-body{padding:16px 18px 20px;}
+    .explain-card.featured .v-title{font-size:20px;padding-bottom:6px;}
+    .explain-card.featured .c-desc{font-size:14px;}
+    .explain-card.featured .c-more{margin-top:auto;padding-top:12px;font-size:13.5px;}
+  }
+
+  /* ---------- MENU ---------- */
+  .menu-list{border-top:1px solid var(--rule);}
+  .menu-item{
+    display:flex;justify-content:space-between;gap:16px;
+    padding:22px 0;border-bottom:1px solid var(--rule);
+  }
+  .menu-item .m-name{font-family:var(--mincho);font-size:18px;margin-bottom:6px;}
+  .menu-item .m-desc{font-family:var(--gothic);font-size:14.5px;color:var(--ink-faint);max-width:46ch;}
+  .menu-item .m-price{font-family:var(--gothic);font-size:13px;color:var(--ink-faint);white-space:nowrap;align-self:flex-start;border:1px solid var(--rule);border-radius:999px;padding:2px 12px;}
+  .pending-menu{opacity:.85;}
+  .pending-menu .m-price{color:var(--ink-faint);}
+
+  /* ---------- CONTACT ---------- */
+  #contact{text-align:center;}
+  .contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:20px;}
+  .contact-links a{
+    font-family:var(--gothic);font-size:14px;letter-spacing:.04em;
+    border:1px solid var(--gold);color:var(--ink);
+    padding:10px 20px;border-radius:2px;text-decoration:none;
+  }
+  .contact-links a:hover{background:var(--gold);color:var(--paper);}
+
+  .contact-form{
+    max-width:420px;margin:28px auto 0;text-align:left;
+    display:flex;flex-direction:column;gap:16px;
+  }
+  .contact-form label{
+    font-family:var(--gothic);font-size:14px;color:var(--ink-soft);
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .contact-form input[type="text"],
+  .contact-form input[type="email"],
+  .contact-form textarea{
+    font-family:var(--serif);font-size:16px;color:var(--ink);
+    background:rgba(255,255,255,.5);
+    border:1px solid rgba(43,35,20,.28);border-radius:2px;
+    padding:10px 12px;resize:vertical;
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus{outline:2px solid var(--gold-bright);outline-offset:1px;}
+  .submit-btn{
+    font-family:var(--gothic);font-size:14.5px;letter-spacing:.05em;
+    color:var(--paper);background:var(--vermilion);
+    border:none;border-radius:2px;padding:13px 20px;cursor:pointer;
+  }
+  .submit-btn:hover{background:#832E20;}
+  .submit-btn[disabled]{opacity:.5;cursor:default;}
+  .form-result{
+    font-family:var(--gothic);font-size:14px;color:var(--ink-soft);
+    min-height:16px;margin:0;
+  }
+
+  footer{
+    padding:36px 24px 64px;text-align:center;
+    font-family:var(--gothic);font-size:13px;letter-spacing:.08em;
+    color:var(--ink-faint);
+  }
+
+  @media (max-width:560px){
+    section{padding-top:56px;padding-bottom:56px;}
+    .hero{padding-top:44px;padding-bottom:24px;}
+    .wrap{padding-left:20px;padding-right:20px;}
+    .nav-inner{padding:8px 20px;}
+    .nav-links{padding:4px 20px 12px;}
+    h2{font-size:26px;margin-bottom:22px;}
+    p{font-size:16.5px;}
+    .track{padding:16px 14px;gap:12px;}
+    .track .t-title{font-size:16px;}
+    .track .t-note{font-size:12.5px;}
+  }
+
+
+  /* ---------- MOTION ---------- */
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+  @keyframes spinRing{to{transform:rotate(360deg);}}
+  @keyframes floaty{from{transform:translateY(-2.5px);}to{transform:translateY(2.5px);}}
+  @keyframes glowPulse{from{opacity:.35;}to{opacity:1;}}
+  @keyframes starPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.22);}}
+  @keyframes twinkle{from{opacity:.15;}to{opacity:.85;}}
+
+  .chart-wrap .roman,.chart-wrap .lbl{animation:fadeIn 1.2s ease 1.7s backwards;}
+  #ring-ticks{transform-box:fill-box;transform-origin:center;animation:spinRing 300s linear infinite;}
+  .chart-wrap .float-a{animation:fadeIn 1.4s ease 1.2s backwards,floaty 7s ease-in-out 2.6s infinite alternate;}
+  .chart-wrap .float-b{animation:fadeIn 1.4s ease 1.5s backwards,floaty 8.5s ease-in-out 2.9s infinite alternate;}
+  .chart-wrap .glow{animation:glowPulse 4.5s ease-in-out infinite alternate;}
+  .chart-wrap .glow-moon{animation-duration:6s;animation-delay:-2s;opacity:.6;}
+  @keyframes glowSoft{from{opacity:.2;}to{opacity:.6;}}
+  .chart-wrap .glow-moon{animation-name:glowSoft;}
+  .chart-wrap .core-star{transform-box:fill-box;transform-origin:center;animation:fadeIn 1s ease 1s backwards,starPulse 3.6s ease-in-out 2s infinite;}
+
+  /* スクロールでふわっと現れる */
+  .js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease;}
+  .js .rv.in{opacity:1;transform:none;}
+
+  /* カードのホバー */
+  .explain-card,.content-card,.track{transition:transform .25s ease,box-shadow .25s ease,background .15s ease,border-color .15s ease;}
+  .explain-card .content-thumb,.content-card .content-thumb{transition:transform .5s ease;}
+  @media (hover:hover){
+    .explain-card:hover,.content-card:hover{transform:translateY(-3px);box-shadow:0 14px 24px -16px rgba(36,29,16,.55);}
+    .explain-card:hover .content-thumb,.content-card:hover .content-thumb{transform:scale(1.04);}
+    .track:hover{transform:translateX(4px);}
+  }
+  .explain-card,.content-card{overflow:hidden;}
+  .explain-card:active,.content-card:active{transform:scale(.985);}
+
+  /* 音楽セクションの星のまたたき */
+  #music,#content{position:relative;overflow:hidden;}
+  #music .wrap,#content .wrap{position:relative;z-index:1;}
+  #music::before,#music::after,#content::before,#content::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-repeat:no-repeat;
+  }
+  #music::before,#content::before{
+    background-image:
+      radial-gradient(1.6px 1.6px at 8% 12%,#F3EBD2,transparent),
+      radial-gradient(1.2px 1.2px at 22% 70%,#F3EBD2,transparent),
+      radial-gradient(1.8px 1.8px at 37% 28%,#F3EBD2,transparent),
+      radial-gradient(1.2px 1.2px at 58% 85%,#F3EBD2,transparent),
+      radial-gradient(1.6px 1.6px at 74% 18%,#F3EBD2,transparent),
+      radial-gradient(1.2px 1.2px at 91% 62%,#F3EBD2,transparent);
+    animation:twinkle 4.2s ease-in-out infinite alternate;
+  }
+  #music::after,#content::after{
+    background-image:
+      radial-gradient(1.2px 1.2px at 15% 40%,#C99F45,transparent),
+      radial-gradient(1.8px 1.8px at 30% 92%,#C99F45,transparent),
+      radial-gradient(1.2px 1.2px at 48% 8%,#C99F45,transparent),
+      radial-gradient(1.6px 1.6px at 66% 52%,#C99F45,transparent),
+      radial-gradient(1.2px 1.2px at 84% 90%,#C99F45,transparent),
+      radial-gradient(1.6px 1.6px at 96% 25%,#C99F45,transparent);
+    animation:twinkle 5.8s ease-in-out -2.5s infinite alternate;
+  }
+
+    /* ---------- HERO: 太陽と月のアニメーション ---------- */
+  @keyframes breathe{from{transform:scale(1);}to{transform:scale(1.07);}}
+  @keyframes rockMoon{from{transform:rotate(-6deg);}to{transform:rotate(6deg);}}
+  @keyframes spinRays{to{transform:rotate(360deg);}}
+  @keyframes twStar{0%,100%{opacity:.15;transform:scale(.55);}50%{opacity:1;transform:scale(1);}}
+  @keyframes meteor{
+    0%,58%{opacity:0;transform:translate(0,0) rotate(var(--ang,-24deg));}
+    68%{opacity:1;}
+    90%{opacity:.85;}
+    100%{opacity:0;transform:translate(var(--dx,-420px),var(--dy,190px)) rotate(var(--ang,-24deg));}
+  }
+  .chart-wrap .breathe,.chart-wrap .rock,.chart-wrap .sun-rays,.chart-wrap .tw{transform-box:fill-box;transform-origin:center;}
+  .chart-wrap .breathe{animation:breathe 5.5s ease-in-out infinite alternate;}
+  .chart-wrap .rock{animation:rockMoon 9s ease-in-out infinite alternate;}
+  .chart-wrap .sun-rays{animation:spinRays 70s linear infinite;}
+  .chart-wrap .tw{animation:twStar 4s ease-in-out infinite;}
+  .chart-wrap .orbiters{animation:fadeIn 1.5s ease 2.2s backwards;}
+  .hero{position:relative;}
+  body{overflow-x:clip;}
+  .sky{position:absolute;top:0;bottom:0;left:50%;margin-left:-50vw;width:100vw;pointer-events:none;overflow:hidden;}
+  .meteor{
+    position:absolute;pointer-events:none;opacity:0;
+    width:170px;height:3px;border-radius:3px;
+    background:linear-gradient(90deg,rgba(184,134,43,0) 0%,rgba(184,134,43,.55) 70%,#8A5E10 100%);
+    filter:drop-shadow(0 0 4px rgba(214,165,60,.9));
+    animation:meteor 7s linear infinite;
+  }
+  .meteor::after{ /* 先端の光る玉 */
+    content:"";position:absolute;right:-2px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;
+    background:radial-gradient(circle,#FFF4C8 0%,#E3B04B 55%,rgba(227,176,75,0) 100%);
+  }
+  .meteor.m1{top:8%;right:6%;}
+  .meteor.m2{top:22%;right:34%;animation-duration:8.5s;animation-delay:-2.2s;width:140px;}
+  .meteor.m3{top:12%;right:58%;animation-duration:6.5s;animation-delay:-4.1s;}
+  .meteor.m4{top:46%;right:12%;animation-duration:9s;animation-delay:-6s;width:150px;}
+  .meteor.m5{top:34%;right:70%;animation-duration:7.5s;animation-delay:-1s;width:130px;}
+  .meteor.m6{top:58%;right:46%;animation-duration:10s;animation-delay:-7.3s;}
+  @media (max-width:700px){
+    .meteor{width:110px;--dx:-260px;--dy:120px;}
+    .meteor::after{width:7px;height:7px;margin-top:-3.5px;}
+  }
+  @media (prefers-reduced-motion: reduce){ .meteor{display:none;} }
+
+
+  /* ---------- 神秘：流星を長く静かに／チャートの後光／漂う光の粒 ---------- */
+  .meteor{
+    width:240px;height:2.4px;
+    background:linear-gradient(90deg,rgba(184,134,43,0) 0%,rgba(214,165,60,.25) 40%,rgba(184,134,43,.7) 80%,#FFF1C0 100%);
+    filter:drop-shadow(0 0 6px rgba(214,165,60,.95)) drop-shadow(0 0 14px rgba(214,165,60,.5));
+    animation-duration:9s;
+  }
+  .meteor::after{width:10px;height:10px;margin-top:-5px;right:-3px;
+    background:radial-gradient(circle,#FFFBE6 0%,#F0C45A 45%,rgba(240,196,90,0) 100%);}
+  .meteor.m2{animation-duration:11s;width:200px;}
+  .meteor.m3{animation-duration:8.5s;}
+  .meteor.m4{animation-duration:12s;width:210px;}
+  .meteor.m5{animation-duration:10s;width:180px;}
+  .meteor.m6{animation-duration:13s;}
+  @media (max-width:700px){ .meteor{width:150px;} }
+  @keyframes aura{0%,100%{opacity:.55;transform:scale(.96);}50%{opacity:1;transform:scale(1.06);}}
+  .chart-wrap{position:relative;}
+  .chart-wrap::before{
+    content:"";position:absolute;inset:-14% -14%;z-index:0;pointer-events:none;border-radius:50%;
+    background:radial-gradient(circle,rgba(240,196,90,.34) 0%,rgba(214,165,60,.14) 38%,rgba(214,165,60,0) 68%);
+    animation:aura 7s ease-in-out infinite;
+  }
+  .chart-wrap>svg{position:relative;z-index:1;}
+  @keyframes mote{
+    0%{opacity:0;transform:translate(0,0) scale(.6);}
+    20%{opacity:.9;}
+    80%{opacity:.7;}
+    100%{opacity:0;transform:translate(var(--mx,14px),-70px) scale(1);}
+  }
+  .mote{position:absolute;border-radius:50%;pointer-events:none;opacity:0;
+    background:radial-gradient(circle,#FFF3C4 0%,#E3B04B 50%,rgba(227,176,75,0) 100%);
+    animation:mote 8s ease-in-out infinite;}
+  @media (prefers-reduced-motion: reduce){ .chart-wrap::before{animation:none;opacity:.8;} .mote{display:none;} }
+
+
+  /* ---------- 流星：大きく、同時に1〜2本だけ ---------- */
+  .meteor{width:400px;height:4px;--dx:-760px;--dy:330px;
+    filter:drop-shadow(0 0 8px rgba(214,165,60,.95)) drop-shadow(0 0 20px rgba(214,165,60,.55));}
+  .meteor::after{width:16px;height:16px;margin-top:-8px;right:-5px;}
+  .meteor.m1{top:6%;right:4%;animation-duration:10s;animation-delay:-1s;width:400px;}
+  .meteor.m2{top:30%;right:46%;animation-duration:13s;animation-delay:-8s;width:340px;}
+  @media (max-width:700px){
+    .meteor{width:240px;height:3px;--dx:-420px;--dy:190px;}
+    .meteor.m1{width:240px;} .meteor.m2{width:210px;}
+    .meteor::after{width:12px;height:12px;margin-top:-6px;}
+  }
+
+
+  /* ---------- 流星はページ全体（スクロールしても画面内に出る） ---------- */
+  .sky{position:fixed;top:0;left:0;right:0;bottom:0;width:auto;margin:0;z-index:5;pointer-events:none;overflow:hidden;}
+  .meteor.m1,.meteor.m2{right:auto;}
+  .hero-motes{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+
+
+  /* ---------- 流星：控えめに（薄く・細く・光も弱く） ---------- */
+  .meteor{height:2px;filter:drop-shadow(0 0 3px rgba(214,165,60,.45));}
+  .meteor::after{width:8px;height:8px;margin-top:-4px;right:-3px;opacity:.7;}
+  .sky{opacity:.45;}
+  @media (max-width:700px){ .meteor{height:1.6px;} .meteor::after{width:7px;height:7px;margin-top:-3.5px;} }
+
+
+  /* ---------- 流星：間隔を短く（薄さはそのまま） ---------- */
+  .meteor.m1{animation-duration:6.5s;animation-delay:-1.5s;}
+  .meteor.m2{animation-duration:8s;animation-delay:-5s;}
+
+
+  /* ---------- 流星：少し濃く、先端の星を大きく ---------- */
+  .sky{opacity:.75;}
+  .meteor{height:2.6px;filter:drop-shadow(0 0 4px rgba(214,165,60,.65));}
+  .meteor::after{width:13px;height:13px;margin-top:-6.5px;right:-4px;opacity:.95;}
+  @media (max-width:700px){ .meteor{height:2px;} .meteor::after{width:10px;height:10px;margin-top:-5px;} }
+
+
+  /* ---------- 流星：尾を短く、ゆっくり ---------- */
+  .meteor.m1{width:230px;}
+  .meteor.m2{width:190px;}
+  @media (max-width:700px){ .meteor.m1{width:140px;} .meteor.m2{width:120px;} }
+
+    /* ---------- 太陽・月をタップ：ジョイの演出 ---------- */
+  @keyframes burstGlow{
+    0%{opacity:.4;transform:scale(1);}
+    22%{opacity:1;transform:scale(2.3);}
+    100%{opacity:.4;transform:scale(1);}
+  }
+  @keyframes popBody{0%{transform:scale(1);}30%{transform:scale(1.2);}100%{transform:scale(1);}}
+  @keyframes numPop{0%{transform:scale(1);fill:#8A6410;}30%{transform:scale(1.7);fill:#9B3A26;}100%{transform:scale(1);fill:#8A6410;}}
+  .chart-wrap .glow{transform-box:fill-box;transform-origin:center;}
+  .chart-wrap .joy-target{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;}
+  .chart-wrap .joy-target:focus-visible .glow{opacity:1;}
+  .chart-wrap .joy-target.burst .glow{animation:burstGlow 1.9s ease-out 1 !important;}
+  .chart-wrap .joy-target.burst .breathe,.chart-wrap .joy-target.burst .rock{animation:popBody 1.1s ease-out 1 !important;}
+  .chart-wrap .roman.hl{transform-box:fill-box;transform-origin:center;animation:numPop 1.9s ease-out 1 !important;font-weight:600;}
+  @media (hover:hover){.chart-wrap .joy-target:hover .glow{opacity:1;}}
+
+  .joy-caption{margin:20px auto 0;text-align:center;}
+  .joy-hint{font-family:var(--gothic);font-size:13.5px;letter-spacing:.1em;color:var(--ink-faint);}
+
+  /* ポップアップ：巻物がひらく */
+  .joy-pop{
+    position:fixed;left:12px;top:0;z-index:100;
+    width:min(80vw,320px);
+    opacity:0;pointer-events:none;transition:opacity .25s ease .1s;
+    filter:drop-shadow(0 14px 16px rgba(36,29,16,.35));
+  }
+  .joy-pop.show{opacity:1;pointer-events:auto;transition-delay:0s;}
+  .joy-pop .rod{
+    position:relative;height:14px;margin:0 -7px;border-radius:7px;
+    background:linear-gradient(180deg,#5c3f14 0%,#D9B055 38%,#A9812E 62%,#4d3410 100%);
+  }
+  .joy-pop .rod::before,.joy-pop .rod::after{
+    content:"";position:absolute;top:-2px;width:10px;height:18px;border-radius:4px;
+    background:linear-gradient(90deg,#7a5a12,#E8C063,#7a5a12);
+  }
+  .joy-pop .rod::before{left:-5px;}
+  .joy-pop .rod::after{right:-5px;}
+  .joy-pop .sheet{
+    height:0;overflow:hidden;
+    transition:height 1s cubic-bezier(.22,.8,.25,1);
+    border-left:1px solid rgba(169,129,46,.55);border-right:1px solid rgba(169,129,46,.55);
+    background:
+      linear-gradient(90deg,rgba(120,90,30,.22),rgba(120,90,30,0) 9%,rgba(120,90,30,0) 91%,rgba(120,90,30,.22)),
+      linear-gradient(180deg,#E6D8B0,#F0E5C8 14%,#F0E5C8 86%,#E0D0A4);
+    box-shadow:inset 0 9px 10px -8px rgba(60,40,10,.55),inset 0 -9px 10px -8px rgba(60,40,10,.55);
+  }
+  .joy-pop:not(.show) .sheet{transition-duration:.55s;}
+  .joy-pop .sheet-inner{position:relative;padding:18px 22px 16px;text-align:center;opacity:0;transition:opacity .3s ease;}
+  .joy-pop .sheet-inner{max-height:calc(100vh - 200px);overflow-y:auto;-webkit-overflow-scrolling:touch;}
+  .joy-pop.show .sheet-inner{opacity:1;transition:opacity .5s ease .5s;}
+  .joy-pop .joy-close{
+    position:absolute;top:0;right:2px;width:40px;height:40px;
+    background:none;border:none;color:var(--ink-faint);font-size:24px;line-height:1;cursor:pointer;
+  }
+  .joy-pop .joy-glyph{font-family:var(--mincho);font-size:34px;line-height:1;color:#8A6410;margin-bottom:6px;}
+  .joy-pop .joy-title{font-family:var(--gothic);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-text);margin-bottom:10px;}
+  .joy-pop .joy-en{display:block;font-family:var(--mincho);font-style:italic;font-size:17.5px;line-height:1.6;letter-spacing:.02em;color:var(--ink);}
+  .joy-pop .joy-en b{font-weight:600;font-style:normal;color:var(--vermilion);}
+  .joy-pop .joy-ja{display:block;font-family:var(--gothic);font-size:13px;line-height:1.7;letter-spacing:.05em;color:var(--ink-faint);margin-top:8px;}
+
+  /* 巻物の色：data-theme="dark"（夜空）／ 外すと和紙色 */
+  .joy-pop[data-theme="dark"] .sheet{
+    border-color:rgba(201,159,69,.6);
+    background:
+      linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,0) 9%,rgba(0,0,0,0) 91%,rgba(0,0,0,.4)),
+      linear-gradient(180deg,#0c121b,#152033 14%,#152033 86%,#0c121b);
+    box-shadow:inset 0 9px 10px -8px rgba(0,0,0,.9),inset 0 -9px 10px -8px rgba(0,0,0,.9);
+  }
+  .joy-pop[data-theme="dark"] .joy-glyph,.joy-pop[data-theme="dark"] .joy-title{color:var(--gold-bright);}
+  .joy-pop[data-theme="dark"] .joy-en{color:var(--star);}
+  .joy-pop[data-theme="dark"] .joy-en b{color:var(--gold-bright);}
+  .joy-pop[data-theme="dark"] .joy-ja{color:var(--star-dim);}
+  .joy-pop[data-theme="dark"] .joy-close{color:var(--star-dim);}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important;}
+    .js .rv{opacity:1;transform:none;}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+  .intro-vid{text-align:center;}
+  .intro-vid .vframe{position:relative;width:min(300px,78vw);aspect-ratio:9/16;margin:18px auto 14px;border-radius:14px;overflow:hidden;border:1px solid rgba(214,181,106,.35);box-shadow:0 10px 40px rgba(0,0,0,.45);background:#000;}
+  .intro-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .intro-vid .vnote{font-size:13.5px;opacity:.8;margin:0;}
+  .intro-vid .vnote a{color:inherit;text-decoration:underline;}
+  .dock{display:none;}
+  @media (max-width:700px){
+    body{padding-bottom:calc(64px + env(safe-area-inset-bottom));}
+    .dock{display:flex;position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;z-index:60;background:rgba(16,22,31,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid rgba(201,159,69,.45);padding:6px 6px calc(6px + env(safe-area-inset-bottom));}
+    .dock a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;color:var(--star);text-decoration:none;font-family:var(--gothic);font-size:11px;letter-spacing:.04em;line-height:1.2;-webkit-tap-highlight-color:transparent;}
+    .dock a:active{color:var(--gold-bright);}
+    .dock svg{width:22px;height:22px;fill:none;stroke:var(--gold-bright);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+  }
+  .chart-wrap .pglyph{font-family:"Noto Serif JP",serif;font-size:17px;fill:#7A5A12;pointer-events:none;}
+  .chart-wrap .joy-badge{opacity:0;pointer-events:none;transition:opacity .6s ease;}
+  .chart-wrap .joy-badge.on{opacity:1;}
+  .chart-wrap .hit{fill:transparent;stroke:none;pointer-events:all;}
+  .chart-wrap .hring{fill:none;stroke:#A9812E;stroke-opacity:.34;stroke-width:.8;stroke-dasharray:1.5 2.6;pointer-events:none;transition:stroke-opacity .2s;}
+  @media (hover:hover){.chart-wrap .house-hit:hover .hring{stroke-opacity:.9;}}
+  .chart-wrap .house-hit:focus-visible .hring{stroke-opacity:1;}
+  .chart-wrap .joy-badge .glow{opacity:.35;}
+  .joy-pop .joy-src{display:block;font-family:var(--gothic);font-size:11px;line-height:1.6;letter-spacing:.03em;color:var(--star-dim);opacity:.8;margin-top:10px;}
+  .joy-pop .joy-en small.gr{display:block;font-family:"Noto Serif","Gentium Plus","Times New Roman",serif;font-style:normal;font-size:15px;letter-spacing:.05em;color:var(--star-dim);margin-top:2px;}
+  .joy-pop .joy-quote{display:block;font-family:var(--mincho);font-style:italic;font-size:13.5px;line-height:1.7;color:var(--star);opacity:.9;margin-top:10px;padding-top:9px;border-top:1px solid rgba(201,159,69,.3);}
+  .joy-pop .joy-quote .q2{display:block;margin-top:12px;padding-top:9px;border-top:1px dotted rgba(201,159,69,.25);}
+  .joy-pop .joy-quote .qt{display:block;font-style:normal;font-family:var(--gothic);font-size:11px;letter-spacing:.06em;color:var(--gold-bright);opacity:.9;margin-bottom:3px;}
+  .joy-pop .joy-quote em{display:block;font-style:normal;font-family:var(--gothic);font-size:12px;color:var(--star-dim);margin-top:2px;}
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><span class="meteor m1"></span><span class="meteor m2"></span></div>
+
+
+<nav>
+  <div class="nav-inner">
+    <a class="site-name" href="#top">星に問う</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="nav-links">
+      <a href="#content">コンテンツ</a>
+      <a href="#horary">ホラリー</a>
+      <a href="#profile">プロフィール</a>
+      <a href="#music">音楽</a>
+      <a href="#videos">動画</a>
+      <a href="#thanks">サンクス</a>
+      <a href="#menu">鑑定</a>
+      <a href="#contact">連絡</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero wrap" id="top">
+  <p class="eyebrow">Traditional Astrology · Horary</p>
+  <h1>星は、尋ねられた瞬間に<br>答えを持っている</h1>
+  <p class="lede">ホールサインハウス、エジプシャン・ターム、ドロセウス三区分――伝統的な技法で読むホラリー占星術。広島より、鑑定と音楽を届けています。</p>
+
+  <svg class="chart-wrap" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-30 -30 400 400" role="img" aria-label="リリー式ホラリーチャート（装飾）">
+
+    <defs>
+      <radialGradient id="glowGold" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#E2B54F" stop-opacity=".55"/>
+        <stop offset="55%" stop-color="#E2B54F" stop-opacity=".16"/>
+        <stop offset="100%" stop-color="#E2B54F" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <!-- 外周の目盛りリング（アストロラーベ風） -->
+    <circle cx="170" cy="170" r="182" fill="none" stroke="#A9812E" stroke-opacity=".3" stroke-width="1"/>
+    <circle cx="170" cy="170" r="176" fill="none" stroke="#A9812E" stroke-opacity=".18" stroke-width="1"/>
+    <g id="ring-ticks" stroke="#A9812E" stroke-width="1"></g>
+
+    <!-- 外枠 -->
+    <rect x="20" y="20" width="300" height="300" fill="none" stroke="#A9812E" stroke-width="1.4"/>
+    <!-- 四隅の飾り（コーナーフラリッシュ） -->
+    <g stroke="#A9812E" stroke-opacity=".85" stroke-width="1" fill="none">
+      <path d="M 20 34 Q 20 20 34 20"/>
+      <path d="M 306 20 Q 320 20 320 34"/>
+      <path d="M 320 306 Q 320 320 306 320"/>
+      <path d="M 34 320 Q 20 320 20 306"/>
+    </g>
+    <g fill="#A9812E">
+      <circle cx="20" cy="20" r="2"/>
+      <circle cx="320" cy="20" r="2"/>
+      <circle cx="320" cy="320" r="2"/>
+      <circle cx="20" cy="320" r="2"/>
+    </g>
+
+    <!-- 太陽（9ハウス＝太陽のジョイ）と月（3ハウス＝月のジョイ） -->
+    <g class="float-a joy-target" id="joy-sun" data-house="9" tabindex="0" role="button" aria-label="太陽：9ハウスのジョイ">
+      <circle class="glow" cx="200" cy="76" r="62" fill="url(#glowGold)"/>
+      <g class="breathe"><image href="sun.png" xlink:href="sun.png" x="154" y="30" width="92" height="92"/></g>
+    </g>
+    <g class="float-b joy-target" id="joy-moon" data-house="3" tabindex="0" role="button" aria-label="月：3ハウスのジョイ">
+      <circle class="glow glow-moon" cx="146" cy="254" r="66" fill="url(#glowGold)"/>
+      <g class="rock"><image href="moon.png" xlink:href="moon.png" x="92" y="200" width="108" height="108"/></g>
+    </g>
+
+    <g class="joy-target joy-badge" id="joy-merc" data-house="1" tabindex="0" role="button" aria-label="水星：1ハウスのジョイ">
+      <circle class="glow" cx="46" cy="202" r="30" fill="url(#glowGold)"/>
+      <g class="breathe"><circle cx="46" cy="202" r="13" fill="rgba(243,235,210,.55)" stroke="#A9812E" stroke-width=".8"/><circle cx="46" cy="202" r="17.5" fill="none" stroke="#A9812E" stroke-opacity=".7" stroke-width=".8" stroke-dasharray="1 3.2" stroke-linecap="round"/><text class="pglyph" x="46" y="207.5" text-anchor="middle">&#9791;&#xFE0E;</text></g>
+    </g>
+    <g class="joy-target joy-badge" id="joy-venus" data-house="5" tabindex="0" role="button" aria-label="金星：5ハウスのジョイ">
+      <circle class="glow" cx="274" cy="272" r="30" fill="url(#glowGold)"/>
+      <g class="breathe"><circle cx="274" cy="272" r="13" fill="rgba(243,235,210,.55)" stroke="#A9812E" stroke-width=".8"/><circle cx="274" cy="272" r="17.5" fill="none" stroke="#A9812E" stroke-opacity=".7" stroke-width=".8" stroke-dasharray="1 3.2" stroke-linecap="round"/><text class="pglyph" x="274" y="277.5" text-anchor="middle">&#9792;&#xFE0E;</text></g>
+    </g>
+    <g class="joy-target joy-badge" id="joy-mars" data-house="6" tabindex="0" role="button" aria-label="火星：6ハウスのジョイ">
+      <circle class="glow" cx="298" cy="198" r="30" fill="url(#glowGold)"/>
+      <g class="breathe"><circle cx="298" cy="198" r="13" fill="rgba(243,235,210,.55)" stroke="#A9812E" stroke-width=".8"/><circle cx="298" cy="198" r="17.5" fill="none" stroke="#A9812E" stroke-opacity=".7" stroke-width=".8" stroke-dasharray="1 3.2" stroke-linecap="round"/><text class="pglyph" x="298" y="203.5" text-anchor="middle">&#9794;&#xFE0E;</text></g>
+    </g>
+    <g class="joy-target joy-badge" id="joy-jup" data-house="11" tabindex="0" role="button" aria-label="木星：11ハウスのジョイ">
+      <circle class="glow" cx="124" cy="106" r="30" fill="url(#glowGold)"/>
+      <g class="breathe"><circle cx="124" cy="106" r="13" fill="rgba(243,235,210,.55)" stroke="#A9812E" stroke-width=".8"/><circle cx="124" cy="106" r="17.5" fill="none" stroke="#A9812E" stroke-opacity=".7" stroke-width=".8" stroke-dasharray="1 3.2" stroke-linecap="round"/><text class="pglyph" x="124" y="111.5" text-anchor="middle">&#9795;&#xFE0E;</text></g>
+    </g>
+    <g class="joy-target joy-badge" id="joy-sat" data-house="12" tabindex="0" role="button" aria-label="土星：12ハウスのジョイ">
+      <circle class="glow" cx="46" cy="140" r="30" fill="url(#glowGold)"/>
+      <g class="breathe"><circle cx="46" cy="140" r="13" fill="rgba(243,235,210,.55)" stroke="#A9812E" stroke-width=".8"/><circle cx="46" cy="140" r="17.5" fill="none" stroke="#A9812E" stroke-opacity=".7" stroke-width=".8" stroke-dasharray="1 3.2" stroke-linecap="round"/><text class="pglyph" x="46" y="145.5" text-anchor="middle">&#9796;&#xFE0E;</text></g>
+    </g>
+
+
+    <!-- 補助の12分割線（各辺を4等分した点から中心へ） -->
+    <g stroke="#A9812E" stroke-opacity=".45" stroke-width="1">
+      <line x1="170" y1="170" x2="20" y2="245"/>
+      <line x1="170" y1="170" x2="95" y2="320"/>
+      <line x1="170" y1="170" x2="245" y2="320"/>
+      <line x1="170" y1="170" x2="320" y2="245"/>
+      <line x1="170" y1="170" x2="320" y2="95"/>
+      <line x1="170" y1="170" x2="245" y2="20"/>
+      <line x1="170" y1="170" x2="95" y2="20"/>
+      <line x1="170" y1="170" x2="20" y2="95"/>
+    </g>
+    <!-- 4アングル（ASC/MC/DSC/IC）：東西南北の十字線として強調 -->
+    <g stroke="#9B3A26" stroke-opacity=".8" stroke-width="1.4">
+      <line x1="20" y1="170" x2="320" y2="170"/>
+      <line x1="170" y1="20" x2="170" y2="320"/>
+    </g>
+    <!-- 内枠（中央のセル） -->
+    <rect x="120" y="120" width="100" height="100" fill="none" stroke="#A9812E" stroke-opacity=".5" stroke-width="1"/>
+    <!-- 中心の紋章（小さな星） -->
+    <g fill="#9B3A26" class="core-star">
+      <path d="M170 162 L173 168 L179.5 168.5 L174.5 172.8 L176 179 L170 175.6 L164 179 L165.5 172.8 L160.5 168.5 L167 168 Z"/>
+    </g>
+
+    <!-- 外周レールを巡る7つの星 -->
+    <g class="orbiters">
+      <g><circle cx="170" cy="-9" r="3.0" fill="#6B5C3D"/>
+        <animateTransform attributeName="transform" type="rotate" from="10 170 170" to="370 170 170" dur="180s" repeatCount="indefinite"/></g>
+      <g><circle cx="170" cy="-9" r="3.3" fill="#B8923A"/>
+        <animateTransform attributeName="transform" type="rotate" from="150 170 170" to="510 170 170" dur="130s" repeatCount="indefinite"/></g>
+      <g><circle cx="170" cy="-9" r="3.0" fill="#9B3A26"/>
+        <animateTransform attributeName="transform" type="rotate" from="260 170 170" to="620 170 170" dur="95s" repeatCount="indefinite"/></g>
+      <g><circle cx="170" cy="-9" r="3.8" fill="#E2B54F" stroke="#A9812E" stroke-width="1"/>
+        <animateTransform attributeName="transform" type="rotate" from="40 170 170" to="400 170 170" dur="70s" repeatCount="indefinite"/></g>
+      <g><circle cx="170" cy="-9" r="3.0" fill="#C9A24A"/>
+        <animateTransform attributeName="transform" type="rotate" from="200 170 170" to="560 170 170" dur="55s" repeatCount="indefinite"/></g>
+      <g><circle cx="170" cy="-9" r="2.6" fill="#8A6410"/>
+        <animateTransform attributeName="transform" type="rotate" from="320 170 170" to="680 170 170" dur="42s" repeatCount="indefinite"/></g>
+      <g><circle cx="170" cy="-9" r="3.4" fill="#F3EBD2" stroke="#A9812E" stroke-width="1"/>
+        <animateTransform attributeName="transform" type="rotate" from="95 170 170" to="455 170 170" dur="28s" repeatCount="indefinite"/></g>
+    </g>
+    <!-- 四隅のまたたく星 -->
+    <g class="twinkles" fill="#C99F45">
+      <g transform="translate(-16 -14) scale(2.8)"><path class="tw" style="animation-delay:0s" d="M0 -5 L1.2 -1.2 L5 0 L1.2 1.2 L0 5 L-1.2 1.2 L-5 0 L-1.2 -1.2Z"/></g>
+      <g transform="translate(356 -10) scale(2.2)"><path class="tw" style="animation-delay:-1.4s" d="M0 -5 L1.2 -1.2 L5 0 L1.2 1.2 L0 5 L-1.2 1.2 L-5 0 L-1.2 -1.2Z"/></g>
+      <g transform="translate(-20 352) scale(2.4)"><path class="tw" style="animation-delay:-2.2s" d="M0 -5 L1.2 -1.2 L5 0 L1.2 1.2 L0 5 L-1.2 1.2 L-5 0 L-1.2 -1.2Z"/></g>
+      <g transform="translate(360 350) scale(3)"><path class="tw" style="animation-delay:-0.7s" d="M0 -5 L1.2 -1.2 L5 0 L1.2 1.2 L0 5 L-1.2 1.2 L-5 0 L-1.2 -1.2Z"/></g>
+      <g transform="translate(-6 70) scale(1.6)"><path class="tw" style="animation-delay:-3s" d="M0 -5 L1.2 -1.2 L5 0 L1.2 1.2 L0 5 L-1.2 1.2 L-5 0 L-1.2 -1.2Z"/></g>
+      <g transform="translate(352 92) scale(1.8)"><path class="tw" style="animation-delay:-2.6s" d="M0 -5 L1.2 -1.2 L5 0 L1.2 1.2 L0 5 L-1.2 1.2 L-5 0 L-1.2 -1.2Z"/></g>
+      <g transform="translate(-12 262) scale(1.7)"><path class="tw" style="animation-delay:-1.1s" d="M0 -5 L1.2 -1.2 L5 0 L1.2 1.2 L0 5 L-1.2 1.2 L-5 0 L-1.2 -1.2Z"/></g>
+      <g transform="translate(350 268) scale(1.5)"><path class="tw" style="animation-delay:-3.4s" d="M0 -5 L1.2 -1.2 L5 0 L1.2 1.2 L0 5 L-1.2 1.2 L-5 0 L-1.2 -1.2Z"/></g>
+      <g transform="translate(60 -24) scale(1.5)"><path class="tw" style="animation-delay:-2s" d="M0 -5 L1.2 -1.2 L5 0 L1.2 1.2 L0 5 L-1.2 1.2 L-5 0 L-1.2 -1.2Z"/></g>
+      <g transform="translate(290 -22) scale(1.6)"><path class="tw" style="animation-delay:-0.4s" d="M0 -5 L1.2 -1.2 L5 0 L1.2 1.2 L0 5 L-1.2 1.2 L-5 0 L-1.2 -1.2Z"/></g>
+      <g transform="translate(80 362) scale(1.4)"><path class="tw" style="animation-delay:-2.8s" d="M0 -5 L1.2 -1.2 L5 0 L1.2 1.2 L0 5 L-1.2 1.2 L-5 0 L-1.2 -1.2Z"/></g>
+      <g transform="translate(270 364) scale(1.6)"><path class="tw" style="animation-delay:-1.7s" d="M0 -5 L1.2 -1.2 L5 0 L1.2 1.2 L0 5 L-1.2 1.2 L-5 0 L-1.2 -1.2Z"/></g>
+    </g>
+
+    <!-- ハウス数字（ASC＝左中央を1室とし、時計回りに配置） -->
+    <text class="roman" x="72" y="194" text-anchor="middle">I</text>
+    <text class="roman" x="84" y="238" text-anchor="middle">II</text>
+    <text class="roman" x="112" y="322" text-anchor="middle">III</text>
+    <text class="roman" x="195" y="270" text-anchor="middle">IV</text>
+    <text class="roman" x="243" y="243" text-anchor="middle">V</text>
+    <text class="roman" x="268" y="194" text-anchor="middle">VI</text>
+    <text class="roman" x="268" y="146" text-anchor="middle">VII</text>
+    <text class="roman" x="266" y="108" text-anchor="middle">VIII</text>
+    <text class="roman" x="228" y="16" text-anchor="middle">IX</text>
+    <text class="roman" x="138" y="76" text-anchor="middle">X</text>
+    <text class="roman" x="97" y="97" text-anchor="middle">XI</text>
+    <text class="roman" x="72.5" y="146" text-anchor="middle">XII</text>
+
+    <!-- ハウス数字のタップ領域 -->
+    <g class="joy-target house-hit" data-house="1" tabindex="0" role="button" aria-label="1ハウス"><circle class="hit" cx="72" cy="189" r="17"/><circle class="hring" cx="72" cy="189" r="13"/></g>
+    <g class="joy-target house-hit" data-house="2" tabindex="0" role="button" aria-label="2ハウス"><circle class="hit" cx="84" cy="233" r="17"/><circle class="hring" cx="84" cy="233" r="13"/></g>
+    <g class="joy-target house-hit" data-house="3" tabindex="0" role="button" aria-label="3ハウス"><circle class="hit" cx="112" cy="317" r="17"/><circle class="hring" cx="112" cy="317" r="13"/></g>
+    <g class="joy-target house-hit" data-house="4" tabindex="0" role="button" aria-label="4ハウス"><circle class="hit" cx="195" cy="265" r="17"/><circle class="hring" cx="195" cy="265" r="13"/></g>
+    <g class="joy-target house-hit" data-house="5" tabindex="0" role="button" aria-label="5ハウス"><circle class="hit" cx="243" cy="238" r="17"/><circle class="hring" cx="243" cy="238" r="13"/></g>
+    <g class="joy-target house-hit" data-house="6" tabindex="0" role="button" aria-label="6ハウス"><circle class="hit" cx="268" cy="189" r="17"/><circle class="hring" cx="268" cy="189" r="13"/></g>
+    <g class="joy-target house-hit" data-house="7" tabindex="0" role="button" aria-label="7ハウス"><circle class="hit" cx="268" cy="141" r="17"/><circle class="hring" cx="268" cy="141" r="13"/></g>
+    <g class="joy-target house-hit" data-house="8" tabindex="0" role="button" aria-label="8ハウス"><circle class="hit" cx="266" cy="103" r="17"/><circle class="hring" cx="266" cy="103" r="13"/></g>
+    <g class="joy-target house-hit" data-house="9" tabindex="0" role="button" aria-label="9ハウス"><circle class="hit" cx="228" cy="11" r="17"/><circle class="hring" cx="228" cy="11" r="13"/></g>
+    <g class="joy-target house-hit" data-house="10" tabindex="0" role="button" aria-label="10ハウス"><circle class="hit" cx="138" cy="71" r="17"/><circle class="hring" cx="138" cy="71" r="13"/></g>
+    <g class="joy-target house-hit" data-house="11" tabindex="0" role="button" aria-label="11ハウス"><circle class="hit" cx="97" cy="92" r="17"/><circle class="hring" cx="97" cy="92" r="13"/></g>
+    <g class="joy-target house-hit" data-house="12" tabindex="0" role="button" aria-label="12ハウス"><circle class="hit" cx="72.5" cy="141" r="17"/><circle class="hring" cx="72.5" cy="141" r="13"/></g>
+
+    <!-- 4アングルのラベル：東西南北の真ん中、枠の外側に配置 -->
+    <text class="lbl" x="0" y="174" text-anchor="end">ASC</text>
+    <text class="lbl" x="170" y="6" text-anchor="middle">MC</text>
+    <text class="lbl" x="340" y="174" text-anchor="start">DSC</text>
+    <text class="lbl" x="170" y="352" text-anchor="middle">IC</text>
+  </svg>
+  <p class="joy-caption"><span class="joy-hint">太陽・月と、ハウスの数字を タップ してみてください</span></p>
+  <div class="joy-pop" id="joy-pop" data-theme="dark" role="status" aria-live="polite">
+    <div class="rod"></div>
+    <div class="sheet">
+      <div class="sheet-inner">
+        <button type="button" class="joy-close" aria-label="閉じる">×</button>
+        <div class="joy-glyph" id="joy-glyph"></div>
+        <div class="joy-title" id="joy-title"></div>
+        <span class="joy-en" id="joy-en"></span>
+        <span class="joy-ja" id="joy-ja"></span>
+        <span class="joy-quote" id="joy-quote"></span>
+        <span class="joy-src" id="joy-src"></span>
+      </div>
+    </div>
+    <div class="rod"></div>
+  </div>
+</section>
+
+<script>
+// 外周リングの目盛り（装飾）
+(function(){
+  const NSU="http://www.w3.org/2000/svg";
+  const ring=document.getElementById("ring-ticks");
+  if(!ring) return;
+  const C=170,R1=176,R2big=169,R2small=172;
+  // 太陽の後ろの回る光線
+  (function(){
+    const grp=document.querySelector('.float-a');
+    const img=grp&&grp.querySelector('.breathe');
+    if(!grp||!img) return;
+    const g=document.createElementNS(NSU,'g');
+    g.setAttribute('class','sun-rays');
+    g.setAttribute('stroke','#A9812E');g.setAttribute('stroke-linecap','round');
+    for(let i=0;i<24;i++){
+      const a=i*Math.PI*2/24, long=i%2===0;
+      const r1=49, r2=long?66:57;
+      const l=document.createElementNS(NSU,'line');
+      l.setAttribute('x1',200+r1*Math.cos(a));l.setAttribute('y1',76+r1*Math.sin(a));
+      l.setAttribute('x2',200+r2*Math.cos(a));l.setAttribute('y2',76+r2*Math.sin(a));
+      l.setAttribute('stroke-width',long?1.1:.7);l.setAttribute('stroke-opacity',long?.4:.26);
+      g.appendChild(l);
+    }
+    grp.insertBefore(g,img);
+  })();
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const sv=document.querySelector('.chart-wrap'); if(sv&&sv.pauseAnimations) sv.pauseAnimations();
+  }
+  for(let d=0; d<360; d+=5){
+    const a=(d-90)*Math.PI/180, big=d%30===0;
+    const r2=big?R2big:R2small;
+    const line=document.createElementNS(NSU,"line");
+    line.setAttribute("x1",C+R1*Math.cos(a));
+    line.setAttribute("y1",C+R1*Math.sin(a));
+    line.setAttribute("x2",C+r2*Math.cos(a));
+    line.setAttribute("y2",C+r2*Math.sin(a));
+    line.setAttribute("stroke-opacity", big?".55":".22");
+    ring.appendChild(line);
+  }
+})();
+</script>
+
+<section id="intro" class="wrap intro-vid">
+  <p class="eyebrow">Guide</p>
+  <h2>このサイトの案内動画</h2>
+  <div class="vframe">
+    <iframe src="https://www.youtube-nocookie.com/embed/sTRsdQ7qpP8?rel=0&playsinline=1" title="星に問う 紹介動画" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <p class="vnote">動画が表示されないときは <a href="https://www.youtube.com/shorts/sTRsdQ7qpP8" target="_blank" rel="noopener">YouTubeで見る</a></p>
+</section>
+
+<section id="content">
+  <div class="wrap">
+    <p class="eyebrow">Interactive</p>
+    <h2>解説コンテンツ</h2>
+    <p class="lead">占星術の仕組みを、動く図で見てみるページです。タップして、動かしながら体感してください。</p>
+    <div class="explain-list">
+      <a class="explain-card featured" href="high.html" target="_blank" rel="noopener">
+        <div class="thumb-wrap">
+          <img class="content-thumb" src="high-thumb.png" alt="" loading="lazy">
+        </div>
+        <div class="explain-body">
+          <span class="tag">3D</span>
+          <div class="v-title">合（コンジャンクション）を3Dで見る</div>
+          <div class="c-desc">地球から見て重なる惑星も、宇宙では距離が違う――その奥行きを立体で見る</div>
+          <div class="c-more">開く ↗</div>
+        </div>
+      </a>
+      <a class="explain-card" href="star.html" target="_blank" rel="noopener">
+        <div class="thumb-wrap">
+          <img class="content-thumb" src="star-thumb.png" alt="" loading="lazy">
+        </div>
+        <div class="explain-body">
+          <span class="tag">アニメーション</span>
+          <div class="v-title">七芒星が曜日を一筆で描く</div>
+          <div class="c-desc">カルデア順序と曜日の関係を、一筆書きのアニメーションで見る</div>
+          <div class="c-more">開く ↗</div>
+        </div>
+      </a>
+      <a class="explain-card" href="tenkyu.html" target="_blank" rel="noopener">
+        <div class="thumb-wrap">
+          <img class="content-thumb" src="tenkyu-thumb.png" alt="" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="explain-body">
+          <span class="tag">3D</span>
+          <div class="v-title">第一運動と第二運動</div>
+          <div class="c-desc">実際に動く3Dの図で体感する。第一運動（プライマリー・モーション）＝空が回る動き、第二運動（セカンダリー・モーション）＝惑星が歩く動き。そして、水星〜土星の逆行まで。</div>
+          <div class="c-more">開く ↗</div>
+        </div>
+      </a>
+      <a class="explain-card" href="primary.html" target="_blank" rel="noopener">
+        <div class="thumb-wrap">
+          <img class="content-thumb" src="primary-thumb.png" alt="" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="explain-body">
+          <span class="tag">動く図</span>
+          <div class="v-title">プライマリー・ディレクション</div>
+          <div class="c-desc">空の1回転を、人生の年に読み替える。天体が4つの角に着く年齢を、動く図で見られます</div>
+          <div class="c-more">開く ↗</div>
+        </div>
+      </a>
+      <a class="explain-card" href="progression.html" target="_blank" rel="noopener">
+        <div class="thumb-wrap">
+          <img class="content-thumb" src="progression-thumb.png" alt="" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="explain-body">
+          <span class="tag">動く図</span>
+          <div class="v-title">セカンダリー・プログレッション</div>
+          <div class="c-desc">出生後の1日を、人生の1年に読み替える。進んだ空を、年齢を動かしながら見られます</div>
+          <div class="c-more">開く ↗</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="horary" class="wrap">
+  <p class="eyebrow">Horary Astrology</p>
+  <h2>ホラリー占星術とは</h2>
+  <p>「今、これはどうなるのか」――具体的な問いが生まれた瞬間の天球図を作り、その配置から答えを読み解く技法です。未来を漠然と眺めるのではなく、ひとつの問いに、ひとつの答えを差し出します。</p>
+  <p>質問者は1ハウス、知りたい事柄は質問の内容に応じたハウスによって示されます。それぞれの支配星が天球図の中でどのような関係（アスペクト）を結ぶか、月の次なる動き（トランスレーション）や飛躍（コレクション）といった古典的な規則を通して、答えを導きます。ホールサインハウス、エジプシャン・ターム、ドロセウス的トリプリシティなど、伝統的な理論体系に基づいて判断します。</p>
+</section>
+
+<section id="profile" class="wrap">
+  <p class="eyebrow">Profile</p>
+  <h2>プロフィール</h2>
+  <div class="profile-grid">
+    <img class="profile-portrait" src="portrait.png" alt="emiria☆manon">
+    <div>
+      <div class="profile-name">emiria☆manon<span class="profile-name-kana">（エミリア✩マノン）</span></div>
+      <div class="profile-tagline">星と音楽、タロットと占星の旅</div>
+      <p>タイツタロット／Hawaiian Loa Tarot 読み手。古典占星術とホラリー占星術のロジックをベースに、タイツタロット等を用いたリーディングを行う。</p>
+      <p>音楽動画作成が好きで、そこで培ったユニークな表現力や感性を星読みにも活かしている。論理と遊び心を大切にする占術家。広島を拠点に活動中。</p>
+      <div class="social-row">
+        <a href="https://x.com/Emiria55Manon" target="_blank" rel="noopener" class="social-link">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X</span>
+        </a>
+        <a href="https://www.instagram.com/emiria55manon/?hl=ja" target="_blank" rel="noopener" class="social-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram</span>
+        </a>
+        <a href="https://www.youtube.com/@Divination-Arcana" target="_blank" rel="noopener" class="social-link">
+          <span class="social-link-yt">▶</span><span>YouTube</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section id="music">
+  <div class="wrap">
+    <p class="eyebrow">Music</p>
+    <h2>星の音楽</h2>
+    <p>サビアンシンボルや惑星の象意に着想を得た楽曲を、SUNOで制作しています。</p>
+
+    <div class="track-list">
+      <a class="track" href="https://suno.com/song/51bec457-47c7-490c-b52b-c4af7cf92885" target="_blank" rel="noopener">
+        <span class="cover"><img src="track1.png" alt="" onerror="this.style.display='none'"></span>
+        <span class="num">01</span>
+        <span class="t-title">Divination Arcana: The Trinity</span>
+        <span class="t-note">Listen ↗</span>
+      </a>
+      <a class="track" href="https://suno.com/s/1OxFOV3Nj1wByouO" target="_blank" rel="noopener">
+        <span class="cover"><img src="track2.png" alt="" onerror="this.style.display='none'"></span>
+        <span class="num">02</span>
+        <span class="t-title">Arôme Gravity －二人の調香（コード）－</span>
+        <span class="t-note">Listen ↗</span>
+      </a>
+      <a class="track" href="https://suno.com/song/5db4395a-e08c-44e5-83ac-3e11bffd1471" target="_blank" rel="noopener">
+        <span class="cover"><img src="track3.png" alt="" onerror="this.style.display='none'"></span>
+        <span class="num">03</span>
+        <span class="t-title">Beyond the Star Map</span>
+        <span class="t-note">Listen ↗</span>
+      </a>
+    </div>
+    <a class="suno-cta" href="https://suno.com/@emiria55manon" target="_blank" rel="noopener">SUNOで全曲を聴く →</a>
+  </div>
+</section>
+
+<section id="videos" class="wrap">
+  <p class="eyebrow">Videos</p>
+  <h2>動画</h2>
+  <div class="channel-card">
+    <img class="channel-icon" src="da-icon.png" alt="Divination Arcana">
+    <div>
+      <div class="channel-name">Divination Arcana</div>
+      <div class="channel-by">emiria☆manon &amp; QuantumLaplace〜鵺〜</div>
+      <p class="channel-desc">ヘレニズム占星術・古典占星術の歴史をテーマに、鵺さんと共同で発信しているYouTubeチャンネルです。</p>
+      <a class="suno-cta channel-cta" href="https://www.youtube.com/@Divination-Arcana" target="_blank" rel="noopener">チャンネルを見る →</a>
+    </div>
+  </div>
+  <div class="video-grid">
+          <a class="content-card" href="https://youtu.be/nVV-JB6BqfY" target="_blank" rel="noopener">
+        <img class="content-thumb" src="https://img.youtube.com/vi/nVV-JB6BqfY/hqdefault.jpg" alt="" loading="lazy">
+        <div class="v-title">【セクト完結編】昼のチャートで夜組の月が強い？！</div>
+        <div class="c-desc">ヘイズ・ハルブから見る、セクトの完結編（YouTube）</div>
+      </a>
+      <a class="content-card" href="https://youtu.be/tMsSSmH-gHk" target="_blank" rel="noopener">
+        <img class="content-thumb" src="https://img.youtube.com/vi/tMsSSmH-gHk/hqdefault.jpg" alt="" loading="lazy">
+        <div class="v-title">12ハウスは「不運」じゃない？</div>
+        <div class="c-desc">世界的な歌姫のチャートから読み解く、成功の秘密（YouTube）</div>
+      </a>
+  </div>
+</section>
+
+<section id="thanks" class="wrap">
+  <p class="eyebrow">Special Thanks</p>
+  <h2>スペシャルサンクス</h2>
+  <p>活動を共にしてくださっている方々です。</p>
+  <div class="thanks-grid">
+    <div class="thanks-card">
+      <img class="thanks-portrait" src="nue.png" alt="鵺さん" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="thanks-portrait-fallback">鵺</div>
+      <div class="thanks-name">鵺 〜Nue〜 様</div>
+      <div class="thanks-tagline">量子の波に漂いこの世の果てで星を詠む</div>
+      <div class="thanks-sub">QUANTUM LAPLACE</div>
+      <div class="thanks-links">
+        <a class="thanks-link" href="https://nue.quantum-laplace.com/astrology/index.html" target="_blank" rel="noopener">Webサイト →</a>
+        <a class="thanks-link" href="https://x.com/quantum_laplace" target="_blank" rel="noopener">X →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="wrap">
+  <p class="eyebrow">Reading Menu</p>
+  <h2>鑑定メニュー</h2>
+  <p class="dim" style="margin-bottom:8px;">ただいま準備中です。近日公開予定ですので、少々お待ちください。</p>
+  <div class="menu-list pending-menu">
+    <div class="menu-item">
+      <div>
+        <div class="m-name">ホラリー鑑定</div>
+        <div class="m-desc">ひとつの具体的な質問について、その瞬間の天球図から読み解きます。</div>
+      </div>
+      <div class="m-price">準備中</div>
+    </div>
+    <div class="menu-item">
+      <div>
+        <div class="m-name">ネイタルチャート鑑定</div>
+        <div class="m-desc">出生図をもとに、性質や人生の傾向を読み解きます。</div>
+      </div>
+      <div class="m-price">準備中</div>
+    </div>
+    <div class="menu-item">
+      <div>
+        <div class="m-name">プロフェクション・ソーラーリターン鑑定</div>
+        <div class="m-desc">年ごとのテーマや、次の1年の傾向を読み解きます。</div>
+      </div>
+      <div class="m-price">準備中</div>
+    </div>
+    <div class="menu-item">
+      <div>
+        <div class="m-name">タロットカード占い</div>
+        <div class="m-desc">カードの象徴から、今の状況や近い未来のヒントを読み解きます。</div>
+      </div>
+      <div class="m-price">準備中</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="wrap">
+  <p class="eyebrow">Contact</p>
+  <h2>お問い合わせ</h2>
+  <p>鑑定のご依頼・お問い合わせはこちらから。</p>
+
+  <form id="contact-form" class="contact-form">
+    <input type="hidden" name="access_key" value="d5bdb364-38a0-4c57-a7cb-cf4c528aac5e">
+    <input type="hidden" name="subject" value="【星に問う】お問い合わせ">
+    <input type="checkbox" name="botcheck" style="display:none;">
+
+    <label>
+      お名前
+      <input type="text" name="name" autocomplete="name" required>
+    </label>
+    <label>
+      メールアドレス
+      <input type="email" name="email" autocomplete="email" required>
+    </label>
+    <label>
+      お問い合わせ内容
+      <textarea name="message" rows="5" required></textarea>
+    </label>
+    <button type="submit" class="submit-btn">送信する</button>
+    <p id="form-result" class="form-result" role="status" aria-live="polite"></p>
+  </form>
+
+  <div class="contact-links">
+    <a href="https://suno.com/@emiria55manon" target="_blank" rel="noopener">SUNO</a>
+  </div>
+</section>
+
+<script>
+// 太陽・月をタップ：ジョイ（Joy）の演出
+(function(){
+  var NSU='http://www.w3.org/2000/svg';
+  var svg=document.querySelector('.chart-wrap'); if(!svg) return;
+  var pop=document.getElementById('joy-pop');
+  var popTimer=null;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SRC='出典：フィルミクス『マテーシス』第2巻（ラテン語原文）';
+  var H={
+    1:{r:'I', id:'joy-merc', cx:46,cy:202,glyph:'☿',title:'House I · Mercury',la:'Primus locus',gr:'',ja:'第一の場所（ホロスコープスの置かれた部分）',q:'Primus est locus illa pars, in qua horoscopus est constitutus.',qj:'第一の場所とは、ホロスコープスが置かれている部分である。',src:SRC+' 19章2節'},
+    2:{r:'II', cx:84,cy:233,glyph:'II',title:'House II',la:'Inferna porta',gr:'anafora（ギリシア語の読み）',ja:'下の門',q:'qui locus inferna porta dicitur vel anafora',qj:'この場所は、「下の門」またはアナフォラと呼ばれる。',src:SRC+' 17章'},
+    3:{r:'III', id:'joy-moon', cx:146,cy:254,glyph:'☽',title:'House III · The Moon',la:'Dea',gr:'θεά (thea)',ja:'女神',q:'Huic loco Dea nomen est; est autem peregrinantis locus.',qj:'この場所の名は女神。旅をする人の場所である。',src:SRC+' 16章1〜2節（呼び名）・19章4節'},
+    4:{r:'IV', cx:195,cy:265,glyph:'IV',title:'House IV',la:'Imum caelum',gr:'ὑπόγειον (ypogeon)',ja:'天の底',q:'Imum vero caelum, quod a Graecis ypogeon dicitur',qj:'天の底は、ギリシア人がヒュポゲイオンと呼ぶもの',src:SRC+' 15章5節'},
+    5:{r:'V', id:'joy-venus', cx:274,cy:272,glyph:'♀',title:'House V · Venus',la:'Bona fortuna',gr:'ἀγαθὴ τύχη (agathe tyche)',ja:'良き運',q:'Appellatur autem Bona fortuna, quia locus est Veneris.',qj:'「良き運」と呼ばれるのは、ウェヌス（金星）の場所だからである。',src:SRC+' 16章1〜2節（呼び名）・19章6節'},
+    6:{r:'VI', id:'joy-mars', cx:298,cy:198,glyph:'♂',title:'House VI · Mars',la:'Mala fortuna',gr:'κακὴ τύχη（原文の形：cacen tychen）',ja:'悪しき運',q:'Qui locus Mala fortuna appellatur ob hoc, quia locus est Martis.',qj:'この場所が「悪しき運」と呼ばれるのは、マルス（火星）の場所だからである。',src:SRC+' 17章（呼び名）・19章7節'},
+    7:{r:'VII', cx:268,cy:141,glyph:'VII',title:'House VII',la:'Occasus',gr:'δύσις (dysis)',ja:'没（日が沈む場所）',q:'appellatur autem occasus a nobis, a Graecis vero, sicut superius diximus, dysis',qj:'私たちは「没」と呼び、ギリシア人は、上で述べたように「デュシス」と呼ぶ。',src:SRC+' 19章8節'},
+    8:{r:'VIII', cx:266,cy:103,glyph:'VIII',title:'House VIII',la:'Epicatafora',gr:'ἐπικαταφορά',ja:'エピカタフォラ',q:'Hic locus epicatafora dicitur.',qj:'この場所は、エピカタフォラと呼ばれる。',src:SRC+' 19章9節'},
+    9:{r:'IX', id:'joy-sun', cx:200,cy:76,glyph:'☉',title:'House IX · The Sun',la:'Deus',gr:'θεός (theos)',ja:'神',q:'Est autem dei Solis locus.',qj:'それは、神である太陽の場所である。',src:SRC+' 16章1〜2節（呼び名）・19章10節'},
+    10:{r:'X', cx:138,cy:71,glyph:'X',title:'House X',la:'Medium caelum',gr:'μεσουράνημα (mesuranima)',ja:'天の中（中天）',q:'Hic locus a nobis medium caelum, a Graecis mesuranima appellatur.',qj:'この場所を私たちは「天の中」、ギリシア人はメスラニマと呼ぶ。',src:SRC+' 19章11節'},
+    11:{r:'XI', id:'joy-jup', cx:124,cy:106,glyph:'♃',title:'House XI · Jupiter',la:'Bonus daemon',gr:'ἀγαθὸς δαίμων (agathos daemon)',ja:'良き霊',q:'Est autem locus Iovis …',qj:'それは、ユピテル（木星）の場所である。',src:SRC+' 16章1〜2節（呼び名）・19章12節（この節に「何を知る場所か」の列挙はない）'},
+    12:{r:'XII', id:'joy-sat', cx:46,cy:140,glyph:'♄',title:'House XII · Saturn',la:'Malus daemon',gr:'κακὸς δαίμων (cacos daemon)',ja:'悪しき霊',q:'Est autem locus Saturni.',qj:'それは、サトゥルヌス（土星）の場所である。',src:SRC+' 17章・19章13節'}
+  };
+  Object.keys(H).forEach(function(k){H[k].n=+k;});
+  var SIG={
+    1:['In hoc loco vita hominum et spiritus continetur','この場所に、人の命と息（霊）が含まれている。','2節'],
+    2:['Ex hoc signo spei ac possessionis incrementa noscuntur.','このサインから、希望と財産の増え方が分かる。','3節'],
+    3:['Ex hoc loco de fratribus et de amicis cuncta dicemus.','この場所から、兄弟と友人について、すべてを語る。','4節'],
+    4:['Hic locus ostendit nobis parentes patrimonium substantiam …','この場所は、両親、父祖の財産、資産などを示す。','5節'],
+    5:['Ex hoc loco filiorum numerus et generis qualitas invenitur.','この場所から、子の数と、その生まれ（種類）が分かる。','6節'],
+    6:['In hoc signo causam vitii ac valitudinis inveniemus.','このサインに、体の欠陥と病（健康の状態）の原因を見つける。','7節'],
+    7:['Ex hoc loco qualitatem et quantitatem quaeramus nuptiarum.','この場所から、結婚の質と数を探す。','8節'],
+    8:['Ex hoc loco mortis qualitas invenitur.','この場所から、死のありさまが分かる。','9節'],
+    9:['In hoc loco hominum sectas invenimus; est autem de religionibus et peregrinationibus.','この場所に、人々の流派・宗派（sectae）を見る。宗教と、旅に関わる場所である。','10節'],
+    10:['In hoc loco vitam et spiritum, actus etiam omnes, patriam domicilium totamque conversationem invenimus','命と息、あらゆる行い、故郷、住まい、生き方のすべてを、この場所に見る。','11節'],
+    11:['ια΄ φίλων ἐλπίδων δωρεᾶς τέκνων σωμάτων ἀπελευθέρων','11番目は、友人・希望・贈り物・子ども・解放された奴隷の場所。','ウァレンス 第4巻12章（フィルミクス19章12節には列挙なし）'],
+    12:['Ex hoc loco inimicorum qualitas et servorum substantia facili nobis significatione monstratur.','この場所から、敵のありさまと、召使い（奴隷）に関することが示される。','13節']
+  };
+  var PJ='出典（よろこび）：パウルス『入門』12の場所の説明（ギリシア語・1586年版）';
+  var J={
+    1:['ἐν δὲ τούτῳ τῷ τόπῳ μόνος ὁ τοῦ Ἑρμοῦ ἀστὴρ παρὰ πάντας τοὺς ἀστέρας χαίρει','この場所では、すべての星のなかで水星だけがよろこぶ。'],
+    3:['ἡ Σελήνη μόνη παρὰ πάντας τοὺς ἀστέρας χαίρει','すべての星のなかで、月だけがよろこぶ。'],
+    5:['ὁ τῆς Ἀφροδίτης ἀστὴρ παρὰ πάντας τοὺς ἀστέρας ἐν τούτῳ τῷ τόπῳ χαίρει','金星は、どの星にもまさって、この場所でよろこぶ。'],
+    6:['ὁ τοῦ Ἄρεως ἀστὴρ παρὰ πάντας χαίρει','火星は、どの星にもまさってよろこぶ。','ἐν δὲ τούτῳ τῷ τόπῳ, ὅ ἐστιν ἀπὸ ὡροσκόπου ϛ, Ἄρης νυκτερινῆς γενέσεως χαίρει','ホロスコープスから6番目のこの場所では、火星は夜の生まれのときによろこぶ。'],
+    9:['μόνος ὁ Ἥλιος χαίρει','太陽だけがよろこぶ。'],
+    11:['τόπος Διὸς ὑπάρχων, ἐν δὲ τούτῳ τῷ ζῳδίῳ παρατυχὼν χαίρει','木星の場所であり、ここにあるとき（木星は）よろこぶ。'],
+    12:['ἐπὶ ἡμερινῶν γενέσεων, ἀρσενικὸν ζῴδιον ἐπέχων, μόνος χαίρει','昼の生まれで、男性サインにあるとき、（土星）だけがよろこぶ。']
+  };
+  function sparkle(d){
+    if(reduce||!svg.animate) return;
+    var g=document.createElementNS(NSU,'g'); svg.appendChild(g);
+    // 衝撃のリング
+    var ring=document.createElementNS(NSU,'circle');
+    ring.setAttribute('cx',d.cx);ring.setAttribute('cy',d.cy);ring.setAttribute('r',34);
+    ring.setAttribute('fill','none');ring.setAttribute('stroke','#C99F45');ring.setAttribute('stroke-width',1.6);
+    ring.style.transformBox='fill-box';ring.style.transformOrigin='center';
+    g.appendChild(ring);
+    ring.animate([{transform:'scale(.6)',opacity:.95},{transform:'scale(3)',opacity:0}],{duration:1400,easing:'ease-out'});
+    // 飛び散る光
+    for(var i=0;i<16;i++){
+      var a=i*Math.PI*2/16+Math.random()*.3, dist=46+Math.random()*34;
+      var c=document.createElementNS(NSU,'circle');
+      c.setAttribute('cx',d.cx);c.setAttribute('cy',d.cy);c.setAttribute('r',1.2+Math.random()*1.6);
+      c.setAttribute('fill',i%3===0?'#9B3A26':'#C99F45');
+      g.appendChild(c);
+      c.animate([{transform:'translate(0px,0px)',opacity:1},
+                 {transform:'translate('+Math.cos(a)*dist+'px,'+Math.sin(a)*dist+'px)',opacity:0}],
+                {duration:1100+Math.random()*500,easing:'cubic-bezier(.15,.7,.3,1)'});
+    }
+    setTimeout(function(){ if(g.parentNode) g.parentNode.removeChild(g); },1800);
+  }
+  function fire(h,el){
+    var d=H[h]; if(!d) return;
+    var tgt=d.id?document.getElementById(d.id):null;
+    svg.querySelectorAll('.joy-badge.on').forEach(function(b){b.classList.remove('on');});
+    if(tgt&&tgt.classList.contains('joy-badge')){ tgt.classList.add('on'); setTimeout(function(){tgt.classList.remove('on');},9000); }
+    if(tgt){ tgt.classList.remove('burst'); void tgt.getBoundingClientRect(); tgt.classList.add('burst'); setTimeout(function(){tgt.classList.remove('burst');},2000); }
+    svg.querySelectorAll('.roman.hl').forEach(function(n){n.classList.remove('hl');});
+    svg.querySelectorAll('.roman').forEach(function(n){
+      if(n.textContent.trim()===d.r){ void n.getBoundingClientRect(); n.classList.add('hl'); setTimeout(function(){n.classList.remove('hl');},2000); }
+    });
+    sparkle(d);
+    showPop(d,el);
+  }
+  var sheet=pop.querySelector('.sheet'), inner=pop.querySelector('.sheet-inner');
+  function showPop(d,el){
+    clearTimeout(popTimer);
+    pop.classList.remove('show'); sheet.style.height='0px';
+    document.getElementById('joy-glyph').textContent=d.glyph;
+    document.getElementById('joy-title').textContent=d.title;
+    document.getElementById('joy-en').innerHTML='<b>'+d.la+'</b>'+(d.gr?'<small class="gr">'+d.gr+'</small>':'');
+    document.getElementById('joy-ja').textContent=d.ja;
+    var jj=J[d.n];
+    var ch=(d.src||'').replace(SRC,'').replace('（この節に「何を知る場所か」の列挙はない）','').trim();
+    var usedV=(d.n===11), usedP=!!jj;
+    var gnote=/[\u0370-\u03ff\u1f00-\u1fff]/.test(d.gr||'')?'<br>ギリシア文字は、フィルミクスのローマ字表記から起こしたもの':'';
+    document.getElementById('joy-src').innerHTML='フィルミクス＝『マテーシス』第2巻（ラテン語）'+(usedV?'<br>ウァレンス＝『アンソロジー』第4巻（ギリシア語）':'')+(usedP?'<br>パウルス＝『入門』（ギリシア語・1586年版）':'')+gnote;
+    var sg=SIG[d.n];
+    var h1='<span class="qt">呼び名・場所｜フィルミクス '+ch+'</span>';
+    var h2=sg?'<span class="qt">'+(d.n===11?'意味｜'+sg[2]:'意味｜フィルミクス 19章'+sg[2])+'</span>':'';
+    var h3='<span class="qt">よろこび｜パウルス</span>';
+    var html=h1+'“'+d.q+'”<em>'+d.qj+'</em>';
+    if(sg&&sg[0]!==d.q) html+='<span class="q2">'+h2+'“'+sg[0]+'”<em>'+sg[1]+'</em></span>';
+    if(!sg) html+='<span class="q2"><span class="qt">意味｜フィルミクス</span><em>この節には、この場所が何をつかさどるかの文は、書かれていません。</em></span>';
+    if(jj) html+='<span class="q2">'+h3+'“'+jj[0]+'”<em>'+jj[1]+'</em>'+(jj[2]?'“'+jj[2]+'”<em>'+jj[3]+'</em>':'')+'</span>';
+    document.getElementById('joy-quote').innerHTML=html;
+    var rodH=14, total=inner.offsetHeight+rodH*2, vh=window.innerHeight, gap=12, topMin=70;
+    var phone=window.matchMedia('(max-width:700px)').matches;
+    var anchor=el.querySelector('image')||el;
+    var r=anchor.getBoundingClientRect(), delay=reduce?0:420, beh=reduce?'auto':'smooth', moved=false;
+    function openIt(){
+      var q=anchor.getBoundingClientRect(), top, vw=window.innerWidth, pw=pop.offsetWidth;
+      if(phone){                        // スマホ：画面の下の中央
+        pop.style.right='auto'; pop.style.left=Math.max(8,(vw-pw)/2)+'px';
+        top=vh-total-16-72;                // 下のバーより上に出す
+      }else{
+        // PC：チャート（外周の輪）のすぐ横、星と同じ高さに出す
+        var ring=svg.querySelector('circle').getBoundingClientRect(), left;
+        if((q.left+q.width/2)>=(ring.left+ring.width/2)){ left=ring.right+30; }   // 右半分：チャートの右
+        else{ left=ring.left-pw-30; }                                              // 左半分：チャートの左
+        left=Math.max(12,Math.min(left,vw-pw-12));
+        pop.style.right='auto'; pop.style.left=left+'px';
+        top=(q.top+q.height/2)-total/2;
+      }
+      pop.style.top=Math.max(topMin,Math.min(top,vh-total-12))+'px';
+      pop.classList.add('show');
+      sheet.style.height=inner.offsetHeight+'px';   // 巻物がひらく
+      popTimer=setTimeout(hidePop,16000);
+    }
+    // 画面を動かしたときは、止まるのを待ってから開く
+    function waitStop(n,last){
+      var y=window.scrollY;
+      if((y===last&&n>=2)||n>25){ openIt(); return; }
+      popTimer=setTimeout(function(){waitStop(y===last?n+1:0,y);},70);
+    }
+    popTimer=setTimeout(function(){ if(moved) waitStop(0,-1); else openIt(); },delay);
+  }
+  function hidePop(){clearTimeout(popTimer);pop.classList.remove('show');sheet.style.height='0px';svg.querySelectorAll('.joy-badge.on').forEach(function(b){b.classList.remove('on');});}
+  pop.querySelector('.joy-close').addEventListener('click',hidePop);
+  document.addEventListener('click',function(e){
+    if(pop.classList.contains('show')&&!pop.contains(e.target)&&!e.target.closest('.joy-target')) hidePop();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hidePop();});
+  svg.querySelectorAll('.joy-target[data-house]').forEach(function(el){
+    var h=+el.getAttribute('data-house');
+    el.addEventListener('click',function(){fire(h,el);});
+    el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();fire(h,el);} });
+  });
+})();
+</script>
+
+<script>
+// スマホ用メニューの開閉 ＋ 今いるセクションをメニューで強調
+(function(){
+  const toggle=document.querySelector('.nav-toggle');
+  const links=document.getElementById('nav-links');
+  function setOpen(open){
+    links.classList.toggle('open',open);
+    toggle.setAttribute('aria-expanded',open);
+    toggle.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');
+  }
+  toggle.addEventListener('click',()=>setOpen(!links.classList.contains('open')));
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setOpen(false)));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false);});
+
+  const map={};
+  links.querySelectorAll('a').forEach(a=>{map[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){
+          Object.values(map).forEach(a=>a.classList.remove('active'));
+          const a=map[en.target.id]; if(a) a.classList.add('active');
+        }
+      });
+    },{rootMargin:'-35% 0px -60% 0px'});
+    Object.keys(map).forEach(id=>{const el=document.getElementById(id); if(el) io.observe(el);});
+  }
+})();
+</script>
+
+<script>
+// 動き：チャートの線が描かれる ＋ スクロールでふわっと現れる
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1) 起動時にチャートの線を描く
+  if(!reduce){
+    var els=document.querySelectorAll('.chart-wrap > rect, .chart-wrap > g:not(#ring-ticks) > line');
+    var i=0;
+    els.forEach(function(el){
+      if(!el.getTotalLength||!el.animate) return;
+      var len=el.getTotalLength();
+      var isRect=el.tagName.toLowerCase()==='rect';
+      el.animate(
+        [{strokeDasharray:len,strokeDashoffset:len},{strokeDasharray:len,strokeDashoffset:0}],
+        {duration:isRect?1300:900,delay:isRect?100:350+i*90,easing:'ease-out',fill:'backwards'}
+      );
+      if(!isRect) i++;
+    });
+  }
+
+  // 2) スクロールで現れる
+  var targets=[];
+  document.querySelectorAll('section:not(.hero)').forEach(function(sec){
+    var box=sec.querySelector(':scope > .wrap')||sec;
+    Array.prototype.forEach.call(box.children,function(c,idx){
+      c.classList.add('rv');
+      c.style.transitionDelay=Math.min(idx*70,350)+'ms';
+      targets.push(c);
+    });
+  });
+  if(reduce||!('IntersectionObserver' in window)){
+    targets.forEach(function(t){t.classList.add('in');});
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+    });
+  },{threshold:0.08,rootMargin:'0px 0px -6% 0px'});
+  targets.forEach(function(t){io.observe(t);});
+})();
+</script>
+
+<script>
+const form = document.getElementById('contact-form');
+const result = document.getElementById('form-result');
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  const btn = form.querySelector('.submit-btn');
+  btn.disabled = true;
+  result.textContent = '送信中…';
+  const data = new FormData(form);
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Accept': 'application/json' },
+    body: data
+  })
+  .then(res => res.json())
+  .then(json => {
+    if (json.success) {
+      result.textContent = '送信しました。ご連絡ありがとうございます。';
+      form.reset();
+    } else {
+      result.textContent = '送信に失敗しました。時間を置いて再度お試しください。';
+    }
+    btn.disabled = false;
+  })
+  .catch(() => {
+    result.textContent = '送信に失敗しました。時間を置いて再度お試しください。';
+    btn.disabled = false;
+  });
+});
+</script>
+
+<footer>星に問う — Traditional &amp; Horary Astrology, Hiroshima</footer>
+
+
+<script>
+(function(){
+  var hero=document.querySelector('.hero'); if(!hero) return;
+  var sky=document.createElement('div'); sky.className='hero-motes'; sky.setAttribute('aria-hidden','true'); hero.insertBefore(sky,hero.firstChild);
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) return;
+  for(var i=0;i<26;i++){
+    var m=document.createElement('span'); m.className='mote';
+    var sz=5+Math.random()*6;
+    m.style.cssText='left:'+(Math.random()*100)+'%;top:'+(8+Math.random()*84)+'%;width:'+sz+'px;height:'+sz+'px;'+
+      'animation-duration:'+(6+Math.random()*7)+'s;animation-delay:-'+(Math.random()*12)+'s;--mx:'+(Math.random()*40-20)+'px;';
+    sky.appendChild(m);
+  }
+})();
+</script>
+
+<script>
+(function(){
+  var ms=document.querySelectorAll('.meteor'); if(!ms.length) return;
+  function place(m,first){
+    var ph=window.innerWidth<=700;
+    m.style.top=(first? (m.classList.contains('m1')?8:48) : (6+Math.random()*70))+'%';
+    m.style.left=(first? (m.classList.contains('m1')?58:70) : (ph?(25+Math.random()*60):(30+Math.random()*60)))+'%';
+  }
+  ms.forEach(function(m){
+    place(m,true);
+    m.addEventListener('animationiteration',function(){place(m,false);});
+  });
+})();
+</script>
+<div class="dock" role="navigation" aria-label="SNSとお問い合わせ">
+  <a href="https://x.com/Emiria55Manon" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>X</a>
+  <a href="https://www.instagram.com/emiria55manon/?hl=ja" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.9" cy="7.1" r=".6"/></svg>Instagram</a>
+  <a href="https://www.youtube.com/@Divination-Arcana" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.2 9.4v5.2l4.4-2.6z"/></svg>YouTube</a>
+  <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg>お問い合わせ</a>
+</div>
+</body>
+</html>
