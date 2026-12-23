@@ -686,6 +686,16 @@
   .joy-pop .joy-quote .q2{display:block;margin-top:12px;padding-top:9px;border-top:1px dotted rgba(201,159,69,.25);}
   .joy-pop .joy-quote .qt{display:block;font-style:normal;font-family:var(--gothic);font-size:11px;letter-spacing:.06em;color:var(--gold-bright);opacity:.9;margin-bottom:3px;}
   .joy-pop .joy-quote em{display:block;font-style:normal;font-family:var(--gothic);font-size:12px;color:var(--star-dim);margin-top:2px;}
+  /* ---------- クリスマス限定（2026/12/24・25だけ表示） ---------- */
+  .xmas[hidden],.xmas-bar[hidden]{display:none !important;}
+  .xmas-bar{display:block;background:#8F1F3B;color:#FFF6E6;text-align:center;text-decoration:none;font-family:var(--gothic);font-size:14.5px;letter-spacing:.04em;line-height:1.5;padding:10px 16px;border-bottom:2px solid #D8AE5A;}
+  .xmas{text-align:center;}
+  .xmas h2{margin-bottom:10px;}
+  .xmas .xdate{display:inline-block;margin:6px 0 4px;padding:5px 20px;border-radius:999px;background:#8F1F3B;border:1px solid #D8AE5A;color:#FFF6E6;font-family:var(--mincho);font-weight:600;font-size:17px;letter-spacing:.05em;}
+  .xmas video{display:block;width:min(320px,80vw);aspect-ratio:9/16;margin:18px auto 20px;border-radius:14px;border:1px solid rgba(214,181,106,.6);box-shadow:0 10px 40px rgba(0,0,0,.35);background:#7F86C4;object-fit:cover;}
+  .xmas .xbtn{display:inline-block;padding:14px 30px;border-radius:999px;background:var(--midnight);border:1px solid var(--gold-bright);color:var(--star);text-decoration:none;font-family:var(--mincho);font-weight:600;font-size:18px;letter-spacing:.05em;}
+  .xmas .xbtn:hover{background:var(--midnight-2);}
+  .xmas .xnote{font-size:13.5px;margin:16px 0 0;color:var(--ink-faint);}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -711,6 +721,8 @@
     </div>
   </div>
 </nav>
+
+<a class="xmas-bar" id="xmas-bar" href="#xmas" hidden>🎄24日・25日限定！ 星降るコリントで遊ぼう ▼</a>
 
 <section class="hero wrap" id="top">
   <p class="eyebrow">Traditional Astrology · Horary</p>
@@ -929,6 +941,31 @@
   }
 })();
 </script>
+
+<!-- クリスマス限定ここから（2026/12/24 0:00〜25 23:59 日本時間だけ自動で表示） -->
+<section id="xmas" class="wrap xmas" hidden>
+  <p class="eyebrow">Christmas</p>
+  <h2>遊べるミニゲーム<br>星降るコリント</h2>
+  <p class="xdate">12月24日・25日 限定</p>
+  <video id="xmas-video" controls playsinline preload="none" aria-label="星降るコリントの紹介動画"></video>
+  <a class="xbtn" href="https://nue.quantum-laplace.com" target="_blank" rel="noopener">鵺さんのサイトで遊ぶ</a>
+  <p class="xnote">カード：© Quantum Laplace　BGM：Bells and Bounce／emiria☆manon<br>音声：VOICEVOX:四国めたん／VOICEVOX:春日部つむぎ</p>
+</section>
+<script>
+(function(){
+  var START=Date.UTC(2026,11,23,15,0,0), END=Date.UTC(2026,11,25,15,0,0); // 日本時間 24日0:00〜26日0:00
+  var preview=/[?&]xmas=preview/.test(location.search);
+  var sec=document.getElementById('xmas'),bar=document.getElementById('xmas-bar'),v=document.getElementById('xmas-video');
+  function check(){
+    var n=Date.now(),on=preview||(n>=START&&n<END);
+    if(on&&!v.getAttribute('src')){v.poster='christmas-corinth.jpg';v.src='christmas-corinth.mp4';}
+    if(!on&&!v.paused) v.pause();
+    sec.hidden=!on;bar.hidden=!on;
+  }
+  check();setInterval(check,20000);
+})();
+</script>
+<!-- クリスマス限定ここまで -->
 
 <section id="intro" class="wrap intro-vid">
   <p class="eyebrow">Guide</p>
