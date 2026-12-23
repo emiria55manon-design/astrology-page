@@ -1109,15 +1109,45 @@
 <section id="videos" class="wrap">
   <p class="eyebrow">Videos</p>
   <h2>動画</h2>
-  <div class="channel-card">
-    <img class="channel-icon" src="da-icon.png" alt="Divination Arcana">
-    <div>
-      <div class="channel-name">Divination Arcana</div>
-      <div class="channel-by">emiria☆manon &amp; QuantumLaplace〜鵺〜</div>
-      <p class="channel-desc">ヘレニズム占星術・古典占星術の歴史をテーマに、鵺さんと共同で発信しているYouTubeチャンネルです。</p>
-      <a class="suno-cta channel-cta" href="https://www.youtube.com/@Divination-Arcana" target="_blank" rel="noopener">チャンネルを見る →</a>
-    </div>
+  <!-- Divination Arcana 紹介コーナー ここから -->
+<style>
+.da-intro{max-width:760px;margin:0 auto 48px;text-align:center}
+.da-banner{display:block;position:relative;width:60%;margin:0 auto 8px}
+.da-banner img{display:block;width:100%;height:auto}
+.da-banner .da-blink{position:absolute;left:0;top:0;opacity:0}
+.da-blink1{animation:da-b1 5s infinite}
+.da-blink2{animation:da-b2 5s infinite}
+@keyframes da-b1{0%,30%,34%,100%{opacity:0}30.1%,33.9%{opacity:1}}
+@keyframes da-b2{0%,78%,82%,100%{opacity:0}78.1%,81.9%{opacity:1}}
+.da-star{position:absolute;color:#d6a646;line-height:1;pointer-events:none;animation:da-tw 4s ease-in-out infinite}
+@keyframes da-tw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+.da-ch{display:flex;justify-content:center;align-items:flex-start;gap:24px;margin:24px 0 10px}
+.da-ch a{text-decoration:none}
+.da-logo{display:block;color:#4a286e;font:700 15px serif;white-space:nowrap}
+.da-logo img{display:block;width:92px;height:92px;margin:0 auto 6px;border-radius:50%;border:3px solid #caa250;object-fit:cover}
+.da-btn{display:block;margin-top:20px;padding:14px 26px;border-radius:40px;border:2px solid #caa250;background:#6c4296;color:#fff;font-weight:700;white-space:nowrap}
+.da-note{margin:0;color:#5c4632;font-size:.95em}
+.da-video{display:block;width:100%;aspect-ratio:16/9;border:2px solid #caa250;border-radius:18px;box-shadow:0 8px 20px rgba(90,60,130,.18)}
+@media (max-width:640px){.da-banner{width:88%}}
+@media (prefers-reduced-motion:reduce){.da-blink1,.da-blink2,.da-star{animation:none}}
+</style>
+<div class="da-intro">
+  <a class="da-banner" href="https://www.youtube.com/@Divination-Arcana" target="_blank" rel="noopener">
+    <img src="da_banner.webp" width="860" height="549" alt="Divination Arcana YouTubeチャンネル">
+    <img class="da-blink da-blink1" src="da_banner_blink1.webp" alt="">
+    <img class="da-blink da-blink2" src="da_banner_blink2.webp" alt="">
+    <span class="da-star" style="left:19%;top:8%;font-size:1.3em">✦</span>
+    <span class="da-star" style="left:79%;top:9%;font-size:1em;animation-delay:1.4s">✦</span>
+    <span class="da-star" style="left:6%;top:24%;font-size:.8em;animation-delay:2.6s">✦</span>
+  </a>
+  <video class="da-video" controls playsinline preload="metadata" poster="da_poster.jpg" src="DivinationArcana_intro.mp4"></video>
+  <div class="da-ch">
+    <a class="da-logo" href="https://www.youtube.com/@Divination-Arcana" target="_blank" rel="noopener"><img src="da-icon.png" alt="">Divination Arcana</a>
+    <a class="da-btn" href="https://www.youtube.com/@Divination-Arcana" target="_blank" rel="noopener">チャンネルを見る →</a>
   </div>
+  <p class="da-note"><span style="display:inline-block">鵺さんと共同で発信している</span><span style="display:inline-block">YouTubeチャンネルです。</span></p>
+</div>
+<!-- Divination Arcana 紹介コーナー ここまで -->
   <div class="video-grid">
           <a class="content-card" href="https://youtu.be/nVV-JB6BqfY" target="_blank" rel="noopener">
         <img class="content-thumb" src="https://img.youtube.com/vi/nVV-JB6BqfY/hqdefault.jpg" alt="" loading="lazy">
