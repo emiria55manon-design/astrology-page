@@ -700,16 +700,20 @@ document.getElementById("prevBtn").onclick=()=>stepFrame(-1);
 document.getElementById("nextBtn").onclick=()=>stepFrame(1);
 
 let timer=null;
+/* 再生で1コマ進むまでの時間（ミリ秒）。大きいほどゆっくり */
+const STEP_MS={great:400, newmoon:500, venus:250, series:1200};
 const playBtn=document.getElementById("playBtn");
-function stop(){ if(timer)clearInterval(timer); timer=null; S.playing=false;
+function stop(){ if(timer)clearTimeout(timer); timer=null; S.playing=false;
   playBtn.textContent="▶ 再生"; playBtn.setAttribute("aria-pressed","false"); }
 playBtn.onclick=()=>{
   if(S.playing) return stop();
   S.playing=true; playBtn.textContent="■ 停止"; playBtn.setAttribute("aria-pressed","true");
-  timer=setInterval(()=>{
+  const tick=()=>{
     S.frame=(S.frame+1)%scene().frames.length;
     slider.value=S.frame; updateReadout();
-  },140);
+    timer=setTimeout(tick,STEP_MS[scene().id]||400);
+  };
+  timer=setTimeout(tick,STEP_MS[scene().id]||400);
 };
 
 /* ---------- 回転・拡大 ---------- */
