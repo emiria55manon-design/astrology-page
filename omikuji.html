@@ -263,8 +263,12 @@ function text(){
   $("result").innerHTML=t;
   ($("msg")||$("result")).insertAdjacentHTML($("msg")?"beforebegin":"beforeend",'<p id="ph">'+aim(p,h,$("luck").textContent)+'</p>');
 }
+function setPost(){
+  const [p,sg,h,d]=last,sab=$("sab").checked;
+  $("post").href="https://x.com/intent/tweet?text="+encodeURIComponent("新春 星詠みアストロダイスで「"+$("luck").textContent+"」でした！\n"+p[1]+" × "+h[1]+" × "+sg[1]+(sab?" ／ "+d+"度":"")+(sab&&SABIAN_OK?"\nサビアン「"+SABIAN[S.indexOf(sg)][d-1]+"」":"")+"\nhttps://emiria55manon-design.github.io/astrology-page/omikuji.html\nhttps://www.youtube.com/@Divination-Arcana\n#アストロダイス #占星術");
+}
 function pick(){const r=[P[rnd(7)],S[rnd(12)],H[rnd(12)],rnd(30)+1];show("p",r[0]);show("s",r[1]);show("h",r[2]);$("ds").textContent=r[3];$("dn").textContent="度";return r}
-$("sab").onchange=()=>{$("dd").hidden=!$("sab").checked;text();if(!$("save").hidden)prepare()};
+$("sab").onchange=()=>{$("dd").hidden=!$("sab").checked;text();if(!$("save").hidden){setPost();prepare()}};
 $("dd").hidden=!$("sab").checked;
 const bgm=$("bgm");let muted=false;
 const mark=()=>$("snd").textContent=bgm.paused?"♪ OFF":"♪ ON";
@@ -284,7 +288,7 @@ $("roll").onclick=()=>{
 };
 function stop(t){
     clearInterval(t);last=pick();$("dice").classList.remove("rolling");text();const [luck,k]=judge(last[0],last[1],last[2]);$("luck").textContent=luck;text();face(k);document.body.classList.toggle("big",luck==="大大吉");if(luck!=="大大吉")document.body.dataset.l=luck;const q=talk(last[0],last[2],luck,last[1]);$("talk").innerHTML='<p class="a">'+q[0]+'</p><p class="b">'+q[1]+"</p>";$("chars").classList.add("pop");
-    $("post").href="https://x.com/intent/tweet?text="+encodeURIComponent("新春 星詠みアストロダイスで「"+luck+"」でした！\n"+last[0][1]+" × "+last[2][1]+" × "+last[1][1]+"\nhttps://emiria55manon-design.github.io/astrology-page/omikuji.html\nhttps://www.youtube.com/@Divination-Arcana\n#アストロダイス #占星術");$("post").hidden=false;$("save").hidden=false;prepare();
+    setPost();$("post").hidden=false;$("save").hidden=false;prepare();
 }
 </script>
 <script>
