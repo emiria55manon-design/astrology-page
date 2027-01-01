@@ -138,6 +138,7 @@ main{overflow-x:hidden}/*jit*/
 h1.tt{padding:0!important;border:0!important;background:none!important;width:100%;max-width:380px;line-height:0}h1.tt img{width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 2px #c99a3c}
 @media (max-height:700px){h1.tt{max-width:300px}}@media (max-height:620px){h1.tt{max-width:250px}}
 #foot .one a.hatsu{flex-basis:100%;text-align:center;font-size:13px!important;line-height:1.3;margin:2px 0;padding:3px 0;color:#fff;background:linear-gradient(90deg,#6a2f9c,#b0478c);border-radius:999px;text-decoration:none}
+.lbl{display:block;font-size:.72em;color:#8a6a20;font-weight:bold;letter-spacing:.04em;line-height:1.3}
 </style>
 </head>
 <body>
@@ -197,7 +198,8 @@ function judge(p,s,h){
 // 大大吉（品位＋JOY）の抱負と、ラプラスの種明かし。並びは P と同じ
 const BIG=["遠くまで光が届く、晴れやかな年","いつもの毎日が輝きだす年","自分の言葉が味方になる年","好きなことが次々と実る年","がんばる力が本領発揮する年","仲間も幸運も集まってくる年","ひとり静かに積み上げたものが、宝物になる年"];
 const WHY=["9ハウスは太陽の喜びの部屋。","3ハウスは月の喜びの部屋。","1ハウスは水星の喜びの部屋。","5ハウスは金星の喜びの部屋。","6ハウスは火星の喜びの部屋。","11ハウスは木星の喜びの部屋。","12ハウスは土星の喜びの部屋。"];
-function aim(p,h,luck){const i=P.indexOf(p);return luck==="大大吉"?BIG[i]:PH[i][Number(h[0])-1]}
+const SUE=[["無理に目立たず、自分らしさを温める年に", "持っているものを見直して、堅実にいこう", "身近な人との会話を、ていねいに重ねよう", "家でゆっくり、自分の土台を整えよう", "好きなことを、自分のペースで楽しもう", "がんばりすぎず、体をいたわる年に", "相手の声に、じっくり耳を傾けよう", "受け継いだものを、ていねいに生かそう", null, "あせらず、任された仕事をこつこつと", "気の合う仲間と、ゆるやかにつながろう", "静かな時間で、心を休ませよう"], ["自分の気持ちを、やさしく確かめる年に", "暮らしのお金を、無理なく整えよう", null, "おうちで安心できる時間をつくろう", "心がほっとする楽しみを見つけよう", "疲れをためず、暮らしをゆるやかに", "大切な人に、素直な気持ちを少しずつ", "受け取ったものを、ゆっくり大事にしよう", "あせらず、心ひかれる学びを深めよう", "まわりに合わせすぎず、自分の歩幅で働こう", "気の合う人と、のんびり過ごそう", "ひとりの時間で、心をそっと休めよう"], [null, "持ち物と出費を、ていねいに見直そう", "伝える前に、ひと呼吸おいて確かめよう", "家族の話を、ゆっくり聞く年に", "思いつきを、楽しみながら少しずつ形に", "予定を詰めすぎず、順番に片づけよう", "大事な話は、言葉を選んで伝えよう", "分からないことは、あせらず調べ直そう", "学び直しで、基礎を固めよう", "連絡と確認を、こまめに心がけよう", "信頼できる仲間と、情報を確かめ合おう", "書き出して、頭の中を整理しよう"], ["自分をいたわる時間を大切にしよう", "好きなものを選んで、大事に使おう", "身近な人に、小さな気づかいを", "部屋を少しずつ整えて、くつろごう", null, "自分を甘やかしすぎず、心地よく整えよう", "相手との距離を、ていねいに育てよう", "いただいた好意には、無理のないお返しを", "あせらず、心ときめく世界を少しずつ広げよう", "仕事の中の小さな楽しみを見つけよう", "気の合う人との時間を大切にしよう", "静かな楽しみで、心を癒やそう"], ["あせらず、力の使いどころを選ぼう", "欲しいものは、よく考えてから手に入れよう", "言葉は急がず、やわらかく伝えよう", "家の中の気になる所を、一つずつ片づけよう", "熱くなりすぎず、遊びを楽しもう", null, "ぶつかる前に、ひと呼吸して向き合おう", "引き受けすぎず、落ち着いて見きわめよう", "遠出は準備をしっかり整えて", "張り合わず、自分の目標に集中しよう", "仲間と歩調を合わせて進もう", "ためこまず、上手に発散しよう"], ["背伸びせず、できることから広げよう", "今あるものを大切に、少しずつ育てよう", "身近なご縁を、ていねいに温めよう", "家族とのささやかな喜びを大切に", "好きなことを、のんびり楽しもう", "無理な予定を減らして、健やかに", "目の前のご縁を大切にふくらませる年に", "甘えすぎず、ありがとうを忘れずに", "広げる前に、今の知識を見直そう", "引き受けすぎず、できる役目をしっかりと", null, "ひとりの時間に、心の豊かさを育てよう"], ["無理をせず、一歩ずつ自分を整えよう", "少しずつでも、着実に蓄えよう", "言葉足らずにならないよう、ていねいに", "家のことを、ゆっくり立て直そう", "楽しむ時間も、自分に許そう", "体の声を聞いて、休みもしっかりと", "急がず、約束を一つずつ守ろう", "抱え込まず、頼れる人に相談しよう", "できる範囲で、こつこつ学ぼう", "背負いすぎず、役目を分け合おう", "少人数でも、信じられる友を大切に", null]];
+function aim(p,h,luck){const i=P.indexOf(p);const n=Number(h[0])-1;if(luck==="末吉"&&SUE[i][n])return SUE[i][n];return luck==="大大吉"?BIG[i]:PH[i][n]}
 function talk(p,h,luck,sg){
   if(luck!=="大大吉")return TALK[luck][rnd(TALK[luck].length)];
   const i=P.indexOf(p);return["えっ、"+p[1]+"で"+h[1]+(i===6?"なのに":"が")+"大大吉！？",WHY[i]+sg[1]+"は"+p[1]+(DOM[i].includes(S.indexOf(sg))?"のおうちだよ":"が輝く座だよ")];
@@ -227,16 +229,16 @@ async function makeImage(){
   vals.forEach((v,i)=>{const x=x0+i*180;g.drawImage(gems[i],x,232,170,170);g.font="bold 60px serif";g.fillStyle="#2b1f52";g.textAlign="center";g.textBaseline="middle";g.fillText(v,x+85,320)});
   if(luck==="大大吉"){
     const card=$("bigimg");await card.decode();g.drawImage(card,320,476,960,343);
-    text(p[1]+" × "+h[1]+" × "+sg[1]+(sab?" ／ "+d+"度":""),686,32,"#2b1f52");
-    text(aim(p,h,luck),733,30,"#6a2f9c",800);
-    if(sab&&SABIAN_OK)text(SABIAN[S.indexOf(sg)][d-1],779,31,"#2b1f52",820);
+    text(p[1]+" × "+h[1]+" × "+sg[1]+(sab?" ／ "+d+"度":""),680,30,"#2b1f52");
+    text(aim(p,h,luck),716,30,"#6a2f9c",800);
+    if(sab&&SABIAN_OK){text("― サビアンからのひとこと ―",749,21,"#8a6a20");text(SABIAN[S.indexOf(sg)][d-1],783,31,"#2b1f52",820)}
   }else{
   box(390,425,820,410,"#fff6e4","#c99a3c");
   const bd=$("b-"+{"大吉":"dai","中吉":"chu","小吉":"sho","末吉":"sue"}[luck]);await bd.decode();
   const bH=165,bW=bH*bd.naturalWidth/bd.naturalHeight;g.drawImage(bd,800-bW/2,400,bW,bH);
   text(p[1]+" × "+h[1]+" × "+sg[1]+(sab?" ／ "+d+"度":""),590,34,"#2b1f52");
-  text(aim(p,h,luck),665,32,"#6a2f9c");
-  if(sab&&SABIAN_OK)text(SABIAN[S.indexOf(sg)][d-1],755,34,"#2b1f52");
+  text(aim(p,h,luck),652,32,"#6a2f9c");
+  if(sab&&SABIAN_OK){text("― サビアンからのひとこと ―",711,22,"#8a6a20");text(SABIAN[S.indexOf(sg)][d-1],754,34,"#2b1f52")}
   if(sab&&(luck==="末吉"||luck==="小吉"))text(follow(sg,d),803,28,"#c22f3f");
   }
   box(390,848,820,44,"#2b1f52","#e8c872");text("DivinationArcana　YouTube登録よろしくお願いします",871,27,"#fff");
@@ -283,7 +285,7 @@ function text(){
   let t=p[1]+" × "+h[1]+" × "+s[1];
   if($("sab").checked)t+=" ／ <b>"+d+"度</b>";
   if($("sab").checked){
-    if(SABIAN_OK)t+='<p id="msg">'+SABIAN[S.indexOf(s)][d-1]+'</p>';
+    if(SABIAN_OK)t+='<p id="msg"><span class="lbl">サビアンからのひとこと</span>'+SABIAN[S.indexOf(s)][d-1]+'</p>';
     if(["末吉","小吉"].includes($("luck").textContent))t+='<p id="follow">'+follow(s,d)+'</p>';
   }
   $("result").innerHTML=t;
@@ -291,7 +293,7 @@ function text(){
 }
 function setPost(){
   const [p,sg,h,d]=last,sab=$("sab").checked;
-  $("post").href="https://x.com/intent/tweet?text="+encodeURIComponent("新春 星詠みアストロダイスで「"+$("luck").textContent+"」でした！\n"+p[1]+" × "+h[1]+" × "+sg[1]+(sab?" ／ "+d+"度":"")+(sab&&SABIAN_OK?"\nサビアン「"+SABIAN[S.indexOf(sg)][d-1]+"」":"")+"\nhttps://emiria55manon-design.github.io/astrology-page/omikuji.html\nhttps://www.youtube.com/@Divination-Arcana\n#アストロダイス #占星術");
+  $("post").href="https://x.com/intent/tweet?text="+encodeURIComponent("新春 星詠みアストロダイスで「"+$("luck").textContent+"」でした！\n"+p[1]+" × "+h[1]+" × "+sg[1]+(sab?" ／ "+d+"度":"")+(sab&&SABIAN_OK?"\nサビアンからのひとこと「"+SABIAN[S.indexOf(sg)][d-1]+"」":"")+"\nhttps://emiria55manon-design.github.io/astrology-page/omikuji.html\nhttps://www.youtube.com/@Divination-Arcana\n#アストロダイス #占星術");
 }
 function pick(){const r=[P[rnd(7)],S[rnd(12)],H[rnd(12)],rnd(30)+1];show("p",r[0]);show("s",r[1]);show("h",r[2]);$("ds").textContent=r[3];$("dn").textContent="度";return r}
 $("sab").onchange=()=>{$("dd").hidden=!$("sab").checked;text();if(!$("save").hidden){setPost();prepare()}};
